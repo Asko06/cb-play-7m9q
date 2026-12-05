@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0B0E18" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Cublyno — Cube Puzzle 3D</title>
+    <style>
+      html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
+      button { background: transparent; color: inherit; border: none; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-Dat7AV-X.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DMMqjJzq.css">
+  </head>
+  <body>
+    <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
+      <div class="gate-card">
+        <div class="gate-lock-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="11" width="16" height="9" rx="2.5" />
+            <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
+          </svg>
+        </div>
+        <h1 class="gate-title">Accès privé</h1>
+        <div class="gate-dots" aria-label="Code PIN à 4 chiffres">
+          <span class="gate-dot"></span>
+          <span class="gate-dot"></span>
+          <span class="gate-dot"></span>
+          <span class="gate-dot"></span>
+        </div>
+        <div class="gate-keypad">
+          <button class="gate-key" type="button" data-pin-key="1">1</button>
+          <button class="gate-key" type="button" data-pin-key="2">2</button>
+          <button class="gate-key" type="button" data-pin-key="3">3</button>
+          <button class="gate-key" type="button" data-pin-key="4">4</button>
+          <button class="gate-key" type="button" data-pin-key="5">5</button>
+          <button class="gate-key" type="button" data-pin-key="6">6</button>
+          <button class="gate-key" type="button" data-pin-key="7">7</button>
+          <button class="gate-key" type="button" data-pin-key="8">8</button>
+          <button class="gate-key" type="button" data-pin-key="9">9</button>
+          <span class="gate-key-spacer" aria-hidden="true"></span>
+          <button class="gate-key" type="button" data-pin-key="0">0</button>
+          <button class="gate-key gate-key-action" type="button" data-pin-key="back" aria-label="Effacer">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 6H9l-6 6 6 6h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2z" />
+              <line x1="17" y1="10" x2="13" y2="14" />
+              <line x1="13" y1="10" x2="17" y2="14" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="app" class="hidden">
+      <div id="canvas-host" aria-label="Cube 3D Cublyno"></div>
+
+      <header class="hud-top">
+        <button id="btn-levels" class="pill-btn" type="button" aria-label="Choisir un niveau">
+          <span class="brand-dot"></span>
+          <span id="hud-level-code" class="mono">01 / 100</span>
+          <span id="hud-level-name" class="level-name">Premier Glissement</span>
+        </button>
+
+        <button id="btn-mute" class="icon-btn" type="button" aria-label="Couper ou activer le son">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+      </header>
+
+      <div id="hud-timer-wrap" class="timer-stage hidden" aria-live="off">
+        <div class="timer-readout">
+          <svg class="timer-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <polyline points="12 7 12 12 15.5 14" />
+          </svg>
+          <span id="hud-timer" class="mono">0:35</span>
+        </div>
+        <div class="timer-track">
+          <div id="hud-timer-fill" class="timer-fill"></div>
+        </div>
+      </div>
+
+      <div id="combo-pill" class="combo-pill hidden mono" aria-live="off">×3 COMBO</div>
+
+      <div id="victory-banner" class="victory-banner hidden" role="status" aria-live="polite">
+        <span class="victory-banner-title">Noyau libéré !</span>
+        <span id="victory-banner-sub" class="victory-banner-sub mono">Niveau 01 · 3 coups</span>
+      </div>
+
+      <footer class="hud-bottom">
+        <div id="hint-toast" class="hint-toast hidden" role="status" aria-live="polite">
+          Touche une plaque pour libérer le noyau
+        </div>
+
+        <div id="controls-bar" class="controls-bar">
+          <button id="btn-undo" class="icon-btn icon-btn-lg" type="button" aria-label="Annuler" disabled>
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 14L4 9l5-5" />
+              <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+            </svg>
+          </button>
+
+          <div class="status-pill" aria-live="polite">
+            <span id="hud-remaining" class="mono status-remaining">2 restants</span>
+          </div>
+
+          <button id="btn-reset" class="icon-btn icon-btn-lg" type="button" aria-label="Recommencer">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+        </div>
+      </footer>
+
+      <div id="victory-overlay" class="victory-overlay hidden" role="dialog" aria-modal="true" aria-label="Niveau réussi">
+        <div class="victory-card">
+          <div class="victory-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h2 id="victory-title" class="victory-title">Niveau réussi</h2>
+          <p id="victory-sub" class="victory-sub mono">3 coups</p>
+          <button id="btn-next" class="primary-btn victory-cta" type="button">Niveau suivant →</button>
+          <button id="btn-replay" class="ghost-btn victory-replay" type="button">Rejouer</button>
+        </div>
+      </div>
+
+      <div id="timeout-overlay" class="victory-overlay hidden" role="dialog" aria-modal="true" aria-label="Temps écoulé">
+        <div class="victory-card timeout-card">
+          <div class="victory-badge timeout-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+          </div>
+          <h2 class="victory-title">Temps écoulé</h2>
+          <p id="timeout-sub" class="victory-sub mono">Il restait 2 plaques</p>
+          <button id="btn-continue-time" class="primary-btn victory-cta" type="button">Continuer (+20s)</button>
+          <button id="btn-timeout-restart" class="ghost-btn victory-replay" type="button">Recommencer</button>
+        </div>
+      </div>
+
+      <div id="level-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Sélection des niveaux">
+        <div class="drawer-panel">
+          <div class="drawer-header">
+            <span class="drawer-title">CUBLYNO</span>
+            <button id="btn-drawer-close" class="icon-btn" type="button" aria-label="Fermer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+          <div id="level-list" class="level-grid"></div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
