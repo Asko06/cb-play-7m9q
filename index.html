@@ -13,8 +13,8 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-Dat7AV-X.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DMMqjJzq.css">
+    <script type="module" crossorigin src="./assets/index-DqcywvOx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-8aAoeZRM.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -65,18 +65,27 @@
           <span id="hud-level-name" class="level-name">Premier Glissement</span>
         </button>
 
-        <button id="btn-mute" class="icon-btn" type="button" aria-label="Couper ou activer le son">
-          <svg id="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 5L6 9H2v6h4l5 4V5z" />
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-          </svg>
-          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 5L6 9H2v6h4l5 4V5z" />
-            <line x1="23" y1="9" x2="17" y2="15" />
-            <line x1="17" y1="9" x2="23" y2="15" />
-          </svg>
-        </button>
+        <div class="hud-top-actions">
+          <button id="btn-mute" class="icon-btn" type="button" aria-label="Couper ou activer le son">
+            <svg id="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+
+          <button id="btn-settings" class="icon-btn" type="button" aria-label="Paramètres">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </button>
+        </div>
       </header>
 
       <div id="hud-timer-wrap" class="timer-stage hidden" aria-live="off">
@@ -95,7 +104,7 @@
       <div id="combo-pill" class="combo-pill hidden mono" aria-live="off">×3 COMBO</div>
 
       <div id="victory-banner" class="victory-banner hidden" role="status" aria-live="polite">
-        <span class="victory-banner-title">Noyau libéré !</span>
+        <span id="victory-banner-title" class="victory-banner-title">Cube libéré !</span>
         <span id="victory-banner-sub" class="victory-banner-sub mono">Niveau 01 · 3 coups</span>
       </div>
 
@@ -166,6 +175,53 @@
             </button>
           </div>
           <div id="level-list" class="level-grid"></div>
+        </div>
+      </div>
+
+      <div id="settings-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Paramètres">
+        <div class="drawer-panel">
+          <div class="drawer-header">
+            <span class="drawer-title">PARAMÈTRES</span>
+            <button id="btn-settings-close" class="icon-btn" type="button" aria-label="Fermer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="settings-section">
+            <span class="settings-label">Apparence du cube</span>
+            <div class="appearance-options">
+              <button
+                id="btn-appearance-luminous"
+                class="appearance-card is-active"
+                type="button"
+                data-appearance="luminous"
+                aria-pressed="true"
+              >
+                <span class="appearance-title">Sombre lumineux</span>
+                <span class="appearance-desc">Cube lumineux · plaques métal &amp; contours néon</span>
+              </button>
+              <button
+                id="btn-appearance-transparent"
+                class="appearance-card"
+                type="button"
+                data-appearance="transparent"
+                aria-pressed="false"
+              >
+                <span class="appearance-title">Verre transparent</span>
+                <span class="appearance-desc">Verre fumé transparent · noyau orbital cyan</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <span class="settings-label">Effets sonores</span>
+            <button id="btn-settings-sound" class="settings-toggle-btn mono" type="button" aria-pressed="false">
+              Activés
+            </button>
+          </div>
         </div>
       </div>
     </div>
