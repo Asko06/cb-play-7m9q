@@ -17,8 +17,8 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-CLc8bSnx.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BzsEcQrP.css">
+    <script type="module" crossorigin src="./assets/index-CEuhttgW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DhGW2NsV.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -59,6 +59,34 @@
       </div>
     </div>
 
+    <div id="profile-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Choix du pseudo">
+      <form id="profile-form" class="gate-card profile-card" novalidate>
+        <div class="gate-lock-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </div>
+        <div class="profile-head">
+          <h1 class="gate-title">Choisis ton pseudo</h1>
+          <p class="profile-sub">Pour enregistrer tes meilleurs temps au classement</p>
+        </div>
+        <div class="profile-input-wrap">
+          <input
+            id="profile-username-input"
+            class="profile-input"
+            type="text"
+            maxlength="16"
+            autocomplete="nickname"
+            placeholder="Ex : Doria"
+            aria-label="Ton pseudo"
+          />
+          <p id="profile-error" class="profile-error hidden" role="alert"></p>
+        </div>
+        <button id="btn-profile-submit" class="primary-btn profile-cta" type="submit">Jouer →</button>
+      </form>
+    </div>
+
     <div id="app" class="hidden">
       <div id="canvas-host" aria-label="Cube 3D Cublyno"></div>
 
@@ -70,6 +98,17 @@
         </button>
 
         <div class="hud-top-actions">
+          <button id="btn-leaderboard" class="icon-btn" type="button" aria-label="Classement">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2z" />
+            </svg>
+          </button>
+
           <button id="btn-mute" class="icon-btn" type="button" aria-label="Couper ou activer le son">
             <svg id="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M11 5L6 9H2v6h4l5 4V5z" />
@@ -193,6 +232,33 @@
         </div>
       </div>
 
+      <div id="leaderboard-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Classement">
+        <div class="drawer-panel lb-panel">
+          <div class="drawer-header">
+            <div class="drawer-title-group">
+              <span class="drawer-title">CLASSEMENT</span>
+              <span id="leaderboard-mode-badge" class="lb-mode-badge mono">Local · prêt cloud</span>
+            </div>
+            <button id="btn-leaderboard-close" class="icon-btn" type="button" aria-label="Fermer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+          <div class="lb-tabs" role="tablist">
+            <button id="btn-lb-tab-level" class="lb-tab is-active" type="button" role="tab" aria-selected="true">
+              Niveau 01
+            </button>
+            <button id="btn-lb-tab-global" class="lb-tab" type="button" role="tab" aria-selected="false">
+              Général
+            </button>
+          </div>
+          <div id="leaderboard-list" class="lb-list"></div>
+          <div id="leaderboard-self-summary" class="lb-self-summary mono"></div>
+        </div>
+      </div>
+
       <div id="settings-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Paramètres">
         <div class="drawer-panel">
           <div class="drawer-header">
@@ -203,6 +269,22 @@
                 <line x1="6" y1="6" x2="18" y2="18" />
               </svg>
             </button>
+          </div>
+
+          <div class="settings-section">
+            <span class="settings-label">Profil joueur</span>
+            <div class="settings-profile-row">
+              <input
+                id="settings-username-input"
+                class="settings-profile-input"
+                type="text"
+                maxlength="16"
+                placeholder="Pseudo"
+                aria-label="Modifier ton pseudo"
+              />
+              <button id="btn-settings-save-username" class="settings-toggle-btn" type="button">OK</button>
+            </div>
+            <span id="settings-username-feedback" class="settings-feedback hidden"></span>
           </div>
 
           <div class="settings-section">
