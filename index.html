@@ -17,8 +17,8 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-Bb0cCozu.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-gmllF5RB.css">
+    <script type="module" crossorigin src="./assets/index-BG7NbNXU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CmlnRcBG.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -178,6 +178,13 @@
               <path d="M3 3v5h5" />
             </svg>
           </button>
+
+          <button id="btn-pause" class="icon-btn icon-btn-lg" type="button" aria-label="Mettre en pause" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+          </button>
         </div>
       </footer>
 
@@ -207,6 +214,21 @@
           <p id="timeout-sub" class="victory-sub mono">Il restait 2 plaques</p>
           <button id="btn-continue-time" class="primary-btn victory-cta" type="button">Continuer (+20s)</button>
           <button id="btn-timeout-restart" class="ghost-btn victory-replay" type="button">Recommencer</button>
+        </div>
+      </div>
+
+      <div id="pause-overlay" class="victory-overlay hidden" role="dialog" aria-modal="true" aria-label="Jeu en pause">
+        <div class="victory-card pause-card">
+          <div class="victory-badge pause-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+          </div>
+          <h2 class="victory-title">Pause</h2>
+          <p id="pause-sub" class="victory-sub mono">Chrono en pause</p>
+          <button id="btn-pause-resume" class="primary-btn victory-cta" type="button">Reprendre</button>
+          <button id="btn-pause-restart" class="ghost-btn victory-replay" type="button">Recommencer</button>
         </div>
       </div>
 
