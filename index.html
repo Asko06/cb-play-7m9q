@@ -17,8 +17,8 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-CEuhttgW.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DhGW2NsV.css">
+    <script type="module" crossorigin src="./assets/index-CKdcu2Wd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cxnvs-c0.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -142,6 +142,7 @@
         <div class="timer-track">
           <div id="hud-timer-fill" class="timer-fill"></div>
         </div>
+        <span id="timer-bonus-pop" class="timer-bonus-pop hidden mono">+1.5s</span>
       </div>
 
       <div id="combo-pill" class="combo-pill hidden mono" aria-live="off">×3 COMBO</div>
@@ -219,13 +220,21 @@
           <div class="drawer-header">
             <div class="drawer-title-group">
               <span class="drawer-title">CUBLYNO</span>
-              <span id="drawer-progress" class="drawer-progress mono">0 / 100 résolus</span>
+              <span id="drawer-progress" class="drawer-progress mono">0 / 150 résolus</span>
             </div>
             <button id="btn-drawer-close" class="icon-btn" type="button" aria-label="Fermer">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <line x1="18" y1="6" x2="6" y2="18" />
                 <line x1="6" y1="6" x2="18" y2="18" />
               </svg>
+            </button>
+          </div>
+          <div class="lvl-tabs" role="tablist">
+            <button id="btn-lvl-tab-core" class="lb-tab is-active" type="button" role="tab" aria-selected="true">
+              Campagne 1–100
+            </button>
+            <button id="btn-lvl-tab-bonus" class="lb-tab" type="button" role="tab" aria-selected="false">
+              Bonus 101–150 ⚡
             </button>
           </div>
           <div id="level-list" class="level-grid"></div>
