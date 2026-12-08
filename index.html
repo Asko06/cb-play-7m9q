@@ -17,9 +17,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-B5FVBKGd.js"></script>
+    <script type="module" crossorigin src="./assets/index-nj_6Iemi.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DPojxoVi.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CmlnRcBG.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-B2GZmWt9.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -148,6 +148,25 @@
 
       <div id="combo-pill" class="combo-pill hidden mono" aria-live="off">×3 COMBO</div>
 
+      <div id="rival-flash" class="rival-flash hidden" role="status" aria-live="polite">
+        <div class="rival-flash-body">
+          <span id="rival-flash-time" class="rival-flash-time mono">7.84s · #1</span>
+          <span id="rival-flash-gap" class="rival-flash-gap">👑 Nouveau record mondial</span>
+        </div>
+        <div class="rival-flash-actions">
+          <button id="btn-rival-share" class="rival-flash-share" type="button" aria-label="Partager mon temps">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+          </button>
+          <button id="btn-rival-replay" class="rival-flash-retry" type="button">Rejouer</button>
+        </div>
+      </div>
+
       <footer class="hud-bottom">
         <div id="hint-toast" class="hint-toast hidden" role="status" aria-live="polite">
           Touche une plaque pour libérer le noyau
@@ -198,6 +217,8 @@
           </div>
           <h2 id="victory-title" class="victory-title">Niveau réussi</h2>
           <p id="victory-sub" class="victory-sub mono">3 coups</p>
+          <p id="victory-rival" class="victory-rival hidden"></p>
+          <button id="btn-victory-share" class="share-btn hidden" type="button">Partager mon temps</button>
           <button id="btn-next" class="primary-btn victory-cta" type="button">Niveau suivant →</button>
           <button id="btn-replay" class="ghost-btn victory-replay" type="button">Rejouer</button>
         </div>
@@ -233,37 +254,53 @@
         </div>
       </div>
 
-      <div id="level-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Sélection des niveaux">
-        <div class="drawer-panel">
-          <div class="drawer-header">
-            <div class="drawer-title-group">
-              <span class="drawer-title">CUBLYNO</span>
-              <span id="drawer-progress" class="drawer-progress mono">0 / 150 résolus</span>
+      <div id="level-drawer" class="drawer-backdrop sheet-backdrop hidden" role="dialog" aria-modal="true" aria-label="Sélection des cubes">
+        <div class="sheet-panel level-sheet">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-header">
+            <div class="sheet-title-col">
+              <span class="sheet-title">MES CUBES</span>
+              <span id="drawer-progress" class="sheet-sub mono">0 / 100 résolus</span>
             </div>
-            <button id="btn-drawer-close" class="icon-btn" type="button" aria-label="Fermer">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
+            <div class="sheet-header-right">
+              <div id="drawer-crown-pill" class="crown-counter-pill mono">👑 0 · 🥈 0</div>
+              <button id="btn-drawer-close" class="icon-btn" type="button" aria-label="Fermer">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-daily-cube" class="daily-hero-card" type="button">
+            <div class="daily-hero-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+                <polygon points="20,4 35,12.5 20,21 5,12.5" fill="#F2F6FC" />
+                <polygon points="5,12.5 20,21 20,36 5,27.5" fill="#B8C7DD" />
+                <polygon points="35,12.5 20,21 20,36 35,27.5" fill="#8298B8" />
+                <polygon points="20,4 35,12.5 35,27.5 20,36 5,27.5 5,12.5" stroke="#29E3FF" stroke-width="1.6" />
               </svg>
-            </button>
-          </div>
-          <div class="lvl-tabs" role="tablist">
-            <button id="btn-lvl-tab-core" class="lb-tab is-active" type="button" role="tab" aria-selected="true">
-              Campagne 1–100
-            </button>
-            <button id="btn-lvl-tab-bonus" class="lb-tab" type="button" role="tab" aria-selected="false">
-              Bonus 101–150 ⚡
-            </button>
-          </div>
-          <div id="level-list" class="level-grid"></div>
+            </div>
+            <div class="daily-hero-body">
+              <span class="daily-kicker mono">⚡ DÉFI DU JOUR</span>
+              <span id="daily-banner-title" class="daily-title">Cube Mondial</span>
+              <span id="daily-banner-meta" class="daily-meta mono">Même cube pour tous · 3×3</span>
+            </div>
+            <span id="daily-banner-cta" class="daily-cta mono">Jouer →</span>
+          </button>
+
+          <div id="chapter-filters" class="chapter-filters" role="tablist" aria-label="Filtrer les cubes"></div>
+          <div id="level-list" class="chapter-list"></div>
         </div>
       </div>
 
-      <div id="leaderboard-drawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Classement">
-        <div class="drawer-panel lb-panel">
-          <div class="drawer-header">
-            <div class="drawer-title-group">
-              <span class="drawer-title">CLASSEMENT</span>
+      <div id="leaderboard-drawer" class="drawer-backdrop sheet-backdrop hidden" role="dialog" aria-modal="true" aria-label="Classement">
+        <div class="sheet-panel lb-sheet">
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="sheet-header">
+            <div class="sheet-title-col">
+              <span class="sheet-title">CLASSEMENT</span>
               <span id="leaderboard-mode-badge" class="lb-mode-badge mono">Local · prêt cloud</span>
             </div>
             <button id="btn-leaderboard-close" class="icon-btn" type="button" aria-label="Fermer">
@@ -273,16 +310,54 @@
               </svg>
             </button>
           </div>
-          <div class="lb-tabs" role="tablist">
+          <div class="lb-tabs lb-tabs-3" role="tablist">
+            <button id="btn-lb-tab-daily" class="lb-tab" type="button" role="tab" aria-selected="false">
+              ⚡ Jour
+            </button>
             <button id="btn-lb-tab-level" class="lb-tab is-active" type="button" role="tab" aria-selected="true">
-              Niveau 01
+              Niv. 01
             </button>
             <button id="btn-lb-tab-global" class="lb-tab" type="button" role="tab" aria-selected="false">
-              Général
+              👑 Général
             </button>
           </div>
+          <div id="leaderboard-duel-card" class="lb-duel-card hidden">
+            <div class="lb-duel-info">
+              <span id="leaderboard-duel-title" class="lb-duel-title mono"></span>
+              <span id="leaderboard-duel-sub" class="lb-duel-sub"></span>
+            </div>
+            <button id="btn-lb-share" class="lb-share-btn hidden" type="button">Partager</button>
+          </div>
+          <div id="leaderboard-podium" class="lb-podium hidden"></div>
           <div id="leaderboard-list" class="lb-list"></div>
           <div id="leaderboard-self-summary" class="lb-self-summary mono"></div>
+        </div>
+      </div>
+
+      <div id="share-modal" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Partager mon record">
+        <div class="share-modal-card">
+          <div class="drawer-header">
+            <span class="sheet-title">PARTAGER MON RECORD</span>
+            <button id="btn-share-close" class="icon-btn" type="button" aria-label="Fermer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+          <div class="share-preview-wrap">
+            <img id="share-preview-img" class="share-preview-img" alt="Carte de record Cublyno" />
+          </div>
+          <button id="btn-share-native" class="primary-btn share-primary-btn" type="button">
+            Partager (Insta · Snap · Mobile)
+          </button>
+          <div class="share-social-grid">
+            <button id="btn-share-x" class="social-pill-btn" type="button">X / Twitter</button>
+            <button id="btn-share-fb" class="social-pill-btn" type="button">Facebook</button>
+            <button id="btn-share-download" class="social-pill-btn" type="button">Image PNG</button>
+            <button id="btn-share-copy" class="social-pill-btn" type="button">Copier texte</button>
+          </div>
+          <span id="share-feedback" class="share-feedback hidden mono"></span>
         </div>
       </div>
 
