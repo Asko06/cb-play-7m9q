@@ -17,9 +17,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-uC1zo-Hy.js"></script>
+    <script type="module" crossorigin src="./assets/index-KbjrUI0V.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DPojxoVi.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-JHWyp4Lh.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-C6c_QEUY.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -154,6 +154,13 @@
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="3" />
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </button>
+
+          <button id="btn-home" class="icon-btn" type="button" aria-label="Accueil" title="Accueil">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V20h5v-6h4v6h5V9.5" />
             </svg>
           </button>
         </div>
@@ -474,24 +481,17 @@
             </div>
 
             <div class="settings-section">
-              <span class="settings-label">Emblème joueur</span>
-              <div id="avatar-options" class="avatar-grid">
-                <button class="avatar-pill is-active" type="button" data-avatar-id="initial" aria-pressed="true" title="Initiale">A</button>
-                <button class="avatar-pill" type="button" data-avatar-id="hex" aria-pressed="false" title="Hexagone">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/></svg>
-                </button>
-                <button class="avatar-pill" type="button" data-avatar-id="diamond" aria-pressed="false" title="Diamant">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 22 12 12 22 2 12"/></svg>
-                </button>
-                <button class="avatar-pill" type="button" data-avatar-id="prism" aria-pressed="false" title="Prisme">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 3 21 19 3 19"/></svg>
-                </button>
-                <button class="avatar-pill" type="button" data-avatar-id="star" aria-pressed="false" title="Étoile">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9"/></svg>
-                </button>
-                <button class="avatar-pill" type="button" data-avatar-id="orb" aria-pressed="false" title="Noyau">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
+              <span class="settings-label">Grade Cublyno (10 paliers)</span>
+              <div id="rank-progression-card" class="rank-card">
+                <div class="rank-card-top">
+                  <div id="rank-current-badge" class="rank-current-badge" aria-hidden="true"></div>
+                  <div class="rank-card-info">
+                    <span id="rank-current-title" class="rank-current-title">GRADE I · INITIÉ</span>
+                    <span id="rank-next-sub" class="rank-next-sub mono">0 / 5 cubes pour Éclaireur</span>
+                  </div>
+                </div>
+                <div class="rank-bar-track"><div id="rank-bar-fill" class="rank-bar-fill"></div></div>
+                <div id="rank-tiers-grid" class="rank-tiers-grid"></div>
               </div>
             </div>
 
