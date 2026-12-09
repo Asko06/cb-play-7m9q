@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cublyno-v3';
+const CACHE_NAME = 'cublyno-v4';
 const STATIC_ASSETS = [
   './manifest.webmanifest',
   './icons/icon-192.png',
@@ -47,8 +47,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  const fetchReq =
+    req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')
+      ? new Request(req, { cache: 'no-cache' })
+      : req;
+
   event.respondWith(
-    fetch(req)
+    fetch(fetchReq)
       .then((res) => {
         if (res.ok) {
           const copy = res.clone();
