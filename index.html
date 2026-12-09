@@ -17,9 +17,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-yfMMALJk.js"></script>
+    <script type="module" crossorigin src="./assets/index-CfBVI2-V.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DPojxoVi.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BuOdsT1b.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BT5mlYRT.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -285,6 +285,7 @@
           <p id="pause-sub" class="victory-sub mono">Chrono en pause</p>
           <button id="btn-pause-resume" class="primary-btn victory-cta" type="button">Reprendre</button>
           <button id="btn-pause-restart" class="ghost-btn victory-replay" type="button">Recommencer</button>
+          <button id="btn-pause-tutorial" class="ghost-btn victory-replay" type="button">Guide / Tuto</button>
           <button id="btn-pause-home" class="ghost-btn victory-replay" type="button">Accueil</button>
         </div>
       </div>
@@ -545,7 +546,40 @@
               <span class="settings-label">Effets d'écran</span>
               <button id="btn-settings-fx" class="settings-toggle-btn mono" type="button" aria-pressed="false">Complets</button>
             </div>
+
+            <div class="settings-row">
+              <span class="settings-label">Comment jouer</span>
+              <button id="btn-settings-tutorial" class="settings-toggle-btn is-accent mono" type="button">Revoir le tuto</button>
+            </div>
           </div>
+        </div>
+      </div>
+
+      <div id="tutorial-modal" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Guide Cublyno">
+        <div class="arcade-shield tactical-panel tutorial-panel">
+          <div class="tactical-header">
+            <div class="tactical-header-left">
+              <span id="tutorial-badge" class="tactical-kicker mono">CUBLYNO // GUIDE</span>
+              <span id="tutorial-title" class="tactical-title">LES BASES</span>
+            </div>
+            <button id="btn-tutorial-close" class="tactical-close-btn" type="button" aria-label="Fermer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="tutorial-visual" class="tutorial-visual"></div>
+          <p id="tutorial-body" class="tutorial-body"></p>
+
+          <div id="tutorial-nav" class="tutorial-nav hidden">
+            <button id="btn-tutorial-prev" class="lb-lvl-step" type="button" aria-label="Fiche précédente">‹</button>
+            <span id="tutorial-page" class="tutorial-page mono">1 / 7</span>
+            <button id="btn-tutorial-next" class="lb-lvl-step" type="button" aria-label="Fiche suivante">›</button>
+          </div>
+
+          <button id="btn-tutorial-ok" class="primary-btn tutorial-cta" type="button">COMPRIS</button>
         </div>
       </div>
     </div>
