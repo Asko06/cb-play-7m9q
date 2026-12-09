@@ -17,7 +17,7 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-CfBVI2-V.js"></script>
+    <script type="module" crossorigin src="./assets/index-DaFKrqYs.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DPojxoVi.js">
     <link rel="stylesheet" crossorigin href="./assets/index-BT5mlYRT.css">
   </head>
@@ -103,6 +103,13 @@
           </div>
           <div class="home-top-right">
             <span id="home-profile-pill" class="home-profile-pill mono">Dorian · 0 #1</span>
+            <button id="btn-home-tutorial" class="tactical-close-btn" type="button" aria-label="Guide / Tuto" title="Comment jouer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9.5" />
+                <path d="M9.4 9.3a2.7 2.7 0 0 1 5.1 1c0 1.8-2.5 2.4-2.5 3.8" />
+                <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none" />
+              </svg>
+            </button>
             <button id="btn-home-settings" class="tactical-close-btn" type="button" aria-label="Paramètres">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="3" />
@@ -485,6 +492,11 @@
           </div>
 
           <div class="settings-scroll">
+            <div class="settings-row">
+              <span class="settings-label">Comment jouer</span>
+              <button id="btn-settings-tutorial" class="settings-toggle-btn is-accent mono" type="button">Revoir le tuto</button>
+            </div>
+
             <div class="settings-section">
               <span class="settings-label">Profil joueur</span>
               <div class="settings-profile-row">
@@ -545,11 +557,6 @@
             <div class="settings-row">
               <span class="settings-label">Effets d'écran</span>
               <button id="btn-settings-fx" class="settings-toggle-btn mono" type="button" aria-pressed="false">Complets</button>
-            </div>
-
-            <div class="settings-row">
-              <span class="settings-label">Comment jouer</span>
-              <button id="btn-settings-tutorial" class="settings-toggle-btn is-accent mono" type="button">Revoir le tuto</button>
             </div>
           </div>
         </div>
