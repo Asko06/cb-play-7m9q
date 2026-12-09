@@ -17,9 +17,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-C1xs0NEH.js"></script>
+    <script type="module" crossorigin src="./assets/index-QkCzDgiy.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DPojxoVi.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DbXJx5zV.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BjwG1orJ.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -93,7 +93,7 @@
       <div id="flow-aura" class="flow-aura" data-flow="0" aria-hidden="true"></div>
       <div id="crown-burst-layer" class="crown-burst-layer" aria-hidden="true"></div>
       <div id="error-vignette" class="error-vignette" aria-hidden="true"></div>
-      <div id="fx-callout" class="fx-callout hidden mono" aria-live="polite"></div>
+      <div id="fx-feed" class="fx-feed" aria-live="polite"></div>
 
       <header class="hud-top">
         <button id="btn-levels" class="pill-btn" type="button" aria-label="Choisir un niveau">
@@ -259,16 +259,19 @@
       </div>
 
       <div id="level-drawer" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Sélection des cubes">
-        <div class="arcade-shield gd-shield">
-          <div class="arcade-ribbon">
-            <span class="arcade-ribbon-text">SÉLECTION CUBE</span>
+        <div class="arcade-shield gd-shield tactical-panel">
+          <div class="tactical-header">
+            <div class="tactical-header-left">
+              <span class="tactical-kicker mono">CUBLYNO // SYSTEM</span>
+              <span class="tactical-title">SÉLECTION CUBE</span>
+            </div>
+            <button id="btn-drawer-close" class="tactical-close-btn" type="button" aria-label="Fermer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
           </div>
-          <button id="btn-drawer-close" class="arcade-close-btn" type="button" aria-label="Fermer">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
 
           <div class="gd-top-bar">
             <div class="gd-top-stats">
@@ -357,16 +360,19 @@
       </div>
 
       <div id="leaderboard-drawer" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Classement">
-        <div class="arcade-shield lb-shield">
-          <div class="arcade-ribbon">
-            <span class="arcade-ribbon-text">LEADERBOARD</span>
+        <div class="arcade-shield lb-shield tactical-panel">
+          <div class="tactical-header">
+            <div class="tactical-header-left">
+              <span class="tactical-kicker mono">CUBLYNO // RANKING</span>
+              <span class="tactical-title">CLASSEMENT</span>
+            </div>
+            <button id="btn-leaderboard-close" class="tactical-close-btn" type="button" aria-label="Fermer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
           </div>
-          <button id="btn-leaderboard-close" class="arcade-close-btn" type="button" aria-label="Fermer">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
 
           <div class="lb-shield-subrow">
             <span id="leaderboard-mode-badge" class="lb-mode-badge mono">En ligne</span>
