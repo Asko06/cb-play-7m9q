@@ -17,9 +17,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-DqJYKAAh.js"></script>
+    <script type="module" crossorigin src="./assets/index-Oo9xHkYT.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DPojxoVi.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Dh0qyI3V.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-COc3KYBp.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -391,15 +391,18 @@
             <button id="btn-lb-share" class="lb-share-btn hidden" type="button">Partager</button>
           </div>
 
-          <div class="lb-tabs lb-tabs-3 arcade-tabs" role="tablist">
+          <div class="lb-tabs lb-tabs-4 arcade-tabs" role="tablist">
             <button id="btn-lb-tab-daily" class="lb-tab arcade-tab-btn" type="button" role="tab" aria-selected="false">
-              <span>DÉFI JOUR</span>
+              <span>JOUR</span>
             </button>
             <button id="btn-lb-tab-level" class="lb-tab arcade-tab-btn is-active" type="button" role="tab" aria-selected="true">
               <span id="lb-tab-level-label">NIV. 01</span>
             </button>
             <button id="btn-lb-tab-global" class="lb-tab arcade-tab-btn" type="button" role="tab" aria-selected="false">
               <span>GÉNÉRAL</span>
+            </button>
+            <button id="btn-lb-tab-ranks" class="lb-tab arcade-tab-btn" type="button" role="tab" aria-selected="false">
+              <span>GRADES</span>
             </button>
           </div>
 
@@ -414,6 +417,18 @@
               <span id="leaderboard-duel-title" class="lb-duel-title mono"></span>
               <span id="leaderboard-duel-sub" class="lb-duel-sub"></span>
             </div>
+          </div>
+
+          <div id="rank-progression-card" class="rank-card rank-card-lb hidden">
+            <div class="rank-card-top">
+              <div id="rank-current-badge" class="rank-current-badge" aria-hidden="true"></div>
+              <div class="rank-card-info">
+                <span id="rank-current-title" class="rank-current-title">GRADE I · INITIÉ</span>
+                <span id="rank-next-sub" class="rank-next-sub mono">0 / 5 cubes pour Éclaireur</span>
+              </div>
+            </div>
+            <div class="rank-bar-track"><div id="rank-bar-fill" class="rank-bar-fill"></div></div>
+            <div id="rank-tiers-grid" class="rank-tiers-grid rank-tiers-grid-lb"></div>
           </div>
 
           <div id="leaderboard-list" class="arcade-lb-list"></div>
@@ -478,21 +493,6 @@
                 <button id="btn-settings-save-username" class="settings-toggle-btn is-accent" type="button">OK</button>
               </div>
               <span id="settings-username-feedback" class="settings-feedback hidden"></span>
-            </div>
-
-            <div class="settings-section">
-              <span class="settings-label">Grade Cublyno (10 paliers)</span>
-              <div id="rank-progression-card" class="rank-card">
-                <div class="rank-card-top">
-                  <div id="rank-current-badge" class="rank-current-badge" aria-hidden="true"></div>
-                  <div class="rank-card-info">
-                    <span id="rank-current-title" class="rank-current-title">GRADE I · INITIÉ</span>
-                    <span id="rank-next-sub" class="rank-next-sub mono">0 / 5 cubes pour Éclaireur</span>
-                  </div>
-                </div>
-                <div class="rank-bar-track"><div id="rank-bar-fill" class="rank-bar-fill"></div></div>
-                <div id="rank-tiers-grid" class="rank-tiers-grid"></div>
-              </div>
             </div>
 
             <div class="settings-section">
