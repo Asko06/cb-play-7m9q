@@ -17,9 +17,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-DLX9fFSJ.js"></script>
+    <script type="module" crossorigin src="./assets/index-Cx88QV4C.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DPojxoVi.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-nVgWCm9s.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DQnyVNL4.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -153,7 +153,7 @@
       <div id="rival-flash" class="rival-flash hidden" role="status" aria-live="polite">
         <div class="rival-flash-body">
           <span id="rival-flash-time" class="rival-flash-time mono">7.84s · #1</span>
-          <span id="rival-flash-gap" class="rival-flash-gap">👑 Nouveau record mondial</span>
+          <span id="rival-flash-gap" class="rival-flash-gap">Nouveau record mondial</span>
         </div>
         <div class="rival-flash-actions">
           <button id="btn-rival-share" class="rival-flash-share" type="button" aria-label="Partager mon temps">
@@ -268,9 +268,34 @@
             </svg>
           </button>
 
-          <div class="gd-top-stats">
-            <span id="drawer-progress" class="gd-stat-pill mono">0 / 100 résolus</span>
-            <span id="drawer-crown-pill" class="gd-stat-pill is-gold mono">👑 0 · 🥈 0</span>
+          <div class="gd-top-bar">
+            <div class="gd-top-stats">
+              <span id="drawer-progress" class="gd-stat-pill mono">0 / 100</span>
+              <span id="drawer-crown-pill" class="gd-stat-pill is-gold mono"></span>
+            </div>
+            <div class="gd-top-tools">
+              <button id="btn-gd-daily" class="gd-tool-btn is-daily" type="button" title="Défi du Jour">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                <span>Jour</span>
+              </button>
+              <button id="btn-gd-hunt" class="gd-tool-btn is-hunt" type="button" title="Prochain cube sans #1">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <span>Sans #1</span>
+              </button>
+              <button id="btn-gd-grid-toggle" class="gd-tool-btn" type="button" aria-pressed="false" title="Vue Grille rapide">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+              </button>
+            </div>
           </div>
 
           <div id="gd-stage" class="gd-stage">
@@ -280,23 +305,25 @@
               </svg>
             </button>
 
-            <div id="gd-card" class="gd-hero-card">
-              <div class="gd-card-top">
-                <span id="gd-card-chapter" class="gd-chapter-tag mono">INITIATION</span>
-                <span id="gd-card-size" class="gd-size-tag mono">3×3</span>
+            <div class="gd-flip-viewport">
+              <div id="gd-card" class="gd-hero-card">
+                <div class="gd-card-top">
+                  <span id="gd-card-chapter" class="gd-chapter-tag mono">INITIATION</span>
+                  <span id="gd-card-size" class="gd-size-tag mono">3×3</span>
+                </div>
+
+                <div id="gd-card-iso" class="gd-iso-stage" aria-hidden="true"></div>
+
+                <div class="gd-title-block">
+                  <span id="gd-card-num" class="gd-level-num mono">NIVEAU 01</span>
+                  <h3 id="gd-card-name" class="gd-level-name">Premier Glissement</h3>
+                </div>
+
+                <div id="gd-card-modules" class="gd-module-row"></div>
+                <div id="gd-card-record" class="gd-record-bar mono">Libre · prends le #1</div>
+
+                <button id="btn-gd-play" class="arcade-play-btn" type="button">JOUER</button>
               </div>
-
-              <div id="gd-card-iso" class="gd-iso-stage" aria-hidden="true"></div>
-
-              <div class="gd-title-block">
-                <span id="gd-card-num" class="gd-level-num mono">NIVEAU 01</span>
-                <h3 id="gd-card-name" class="gd-level-name">Premier Glissement</h3>
-              </div>
-
-              <div id="gd-card-modules" class="gd-module-row"></div>
-              <div id="gd-card-record" class="gd-record-bar mono">Libre · prends le #1</div>
-
-              <button id="btn-gd-play" class="arcade-play-btn" type="button">JOUER ▶</button>
             </div>
 
             <button id="btn-gd-next" class="gd-nav-arrow" type="button" aria-label="Cube suivant">
@@ -306,11 +333,24 @@
             </button>
           </div>
 
-          <div class="gd-quick-bar">
-            <button id="btn-gd-daily" class="gd-quick-chip is-daily mono" type="button">⚡ Jour</button>
-            <button id="btn-gd-hunt" class="gd-quick-chip is-hunt mono" type="button">🎯 Sans #1</button>
-            <div id="chapter-filters" class="gd-chapter-jumps" role="tablist" aria-label="Aller au chapitre"></div>
+          <div id="gd-scrubber-wrap" class="gd-scrubber-wrap">
+            <div class="gd-scrubber-labels mono">
+              <span>01</span>
+              <span id="gd-scrubber-current">Glisse pour parcourir · 01 / 100</span>
+              <span>100</span>
+            </div>
+            <input
+              id="gd-scrubber"
+              class="gd-scrubber"
+              type="range"
+              min="1"
+              max="100"
+              value="1"
+              aria-label="Parcourir les 100 niveaux"
+            />
           </div>
+
+          <div id="gd-quick-grid" class="gd-quick-grid hidden"></div>
         </div>
       </div>
 
@@ -327,19 +367,28 @@
           </button>
 
           <div class="lb-shield-subrow">
-            <span id="leaderboard-mode-badge" class="lb-mode-badge mono">● En ligne</span>
-            <button id="btn-lb-share" class="lb-share-btn hidden" type="button">Partager ↗</button>
+            <span id="leaderboard-mode-badge" class="lb-mode-badge mono">En ligne</span>
+            <button id="btn-lb-share" class="lb-share-btn hidden" type="button">Partager</button>
           </div>
 
           <div class="lb-tabs lb-tabs-3 arcade-tabs" role="tablist">
-            <button id="btn-lb-tab-daily" class="lb-tab" type="button" role="tab" aria-selected="false">
-              ⚡ Jour
+            <button id="btn-lb-tab-daily" class="lb-tab arcade-tab-btn" type="button" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <span>Jour</span>
             </button>
-            <button id="btn-lb-tab-level" class="lb-tab is-active" type="button" role="tab" aria-selected="true">
-              Niv. 01
+            <button id="btn-lb-tab-level" class="lb-tab arcade-tab-btn is-active" type="button" role="tab" aria-selected="true">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              </svg>
+              <span id="lb-tab-level-label">Niv. 01</span>
             </button>
-            <button id="btn-lb-tab-global" class="lb-tab" type="button" role="tab" aria-selected="false">
-              👑 Général
+            <button id="btn-lb-tab-global" class="lb-tab arcade-tab-btn" type="button" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 18h20L19 7l-4.5 4.5L12 5l-2.5 6.5L5 7l-3 11z" />
+              </svg>
+              <span>Général</span>
             </button>
           </div>
 
