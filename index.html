@@ -17,9 +17,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-D7JkL_11.js"></script>
+    <script type="module" crossorigin src="./assets/index-CL0hrwL0.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DPojxoVi.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DgsQ4R5C.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-bzxEybcm.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -120,10 +120,31 @@
         </div>
 
         <div class="home-bottom-cue">
+          <button id="btn-home-duel" class="home-duel-btn mono" type="button">DUEL 1v1 EN DIRECT</button>
           <span id="home-play-sub" class="home-cue-level mono">CAMPAGNE · NIVEAU 01</span>
           <span class="home-cue-hint mono">TOUCHE UNE PLAQUE · GLISSE POUR TOURNER</span>
         </div>
       </div>
+
+      <div id="duel-live-bar" class="duel-live-bar hidden" aria-live="polite">
+        <div class="duel-side is-me">
+          <div class="duel-side-head">
+            <span id="duel-me-name" class="duel-side-name">TOI</span>
+            <span id="duel-me-rem" class="duel-side-rem mono">16</span>
+          </div>
+          <div class="duel-bar-track"><div id="duel-me-fill" class="duel-bar-fill is-me"></div></div>
+        </div>
+        <span id="duel-score-pill" class="duel-score-pill mono">0 - 0</span>
+        <div class="duel-side is-opp">
+          <div class="duel-side-head">
+            <span id="duel-opp-rem" class="duel-side-rem mono">16</span>
+            <span id="duel-opp-name" class="duel-side-name">RIVAL</span>
+          </div>
+          <div class="duel-bar-track"><div id="duel-opp-fill" class="duel-bar-fill is-opp"></div></div>
+        </div>
+      </div>
+
+      <div id="duel-countdown" class="duel-countdown hidden mono" aria-live="assertive">3</div>
 
       <header class="hud-top">
         <button id="btn-levels" class="pill-btn" type="button" aria-label="Choisir un niveau">
@@ -595,6 +616,77 @@
           </div>
 
           <button id="btn-tutorial-ok" class="primary-btn tutorial-cta" type="button">COMPRIS</button>
+        </div>
+      </div>
+
+      <div id="duel-modal" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Mode Duel 1v1">
+        <div class="arcade-shield tactical-panel duel-panel">
+          <div class="tactical-header">
+            <div class="tactical-header-left">
+              <span class="tactical-kicker mono">CUBLYNO // LIVE 1v1</span>
+              <span class="tactical-title">MODE DUEL</span>
+            </div>
+            <button id="btn-duel-close" class="tactical-close-btn" type="button" aria-label="Fermer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="duel-view-setup" class="duel-view">
+            <div class="settings-section">
+              <span class="settings-label">Difficulté du cube aléatoire</span>
+              <div id="duel-diff-options" class="speed-pills">
+                <button class="speed-pill" type="button" data-duel-diff="fast" aria-pressed="false">Rapide 2×2</button>
+                <button class="speed-pill is-active" type="button" data-duel-diff="classic" aria-pressed="true">Classique 3×3</button>
+                <button class="speed-pill" type="button" data-duel-diff="expert" aria-pressed="false">Expert 3×3</button>
+              </div>
+            </div>
+
+            <button id="btn-duel-create" class="primary-btn tutorial-cta" type="button">CRÉER UN DUEL</button>
+
+            <div class="duel-divider mono">OU REJOINDRE UN AMI</div>
+
+            <div class="duel-join-row">
+              <input
+                id="duel-join-input"
+                class="settings-profile-input duel-code-input mono"
+                type="text"
+                maxlength="6"
+                placeholder="CODE (EX: K7M4)"
+                autocomplete="off"
+                aria-label="Code de la salle duel"
+              />
+              <button id="btn-duel-join" class="settings-toggle-btn is-accent mono" type="button">GO</button>
+            </div>
+            <span id="duel-setup-error" class="settings-feedback is-error hidden"></span>
+          </div>
+
+          <div id="duel-view-room" class="duel-view hidden">
+            <div class="duel-code-box">
+              <span class="duel-code-label mono">CODE DE LA SALLE</span>
+              <span id="duel-room-code" class="duel-code-value mono">----</span>
+              <button id="btn-duel-copy" class="ghost-btn duel-copy-btn mono" type="button">COPIER LE CODE</button>
+            </div>
+
+            <div id="duel-room-vs" class="duel-room-vs mono">TOI vs EN ATTENTE…</div>
+            <span id="duel-room-status" class="duel-room-status mono">Partage ce code à ton ami</span>
+
+            <button id="btn-duel-start" class="primary-btn tutorial-cta hidden" type="button">LANCER LE DUEL</button>
+            <button id="btn-duel-leave" class="ghost-btn duel-leave-btn" type="button">Quitter la salle</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="duel-result-modal" class="victory-overlay hidden" role="dialog" aria-modal="true" aria-label="Résultat du Duel">
+        <div class="victory-card duel-result-card">
+          <span id="duel-result-kicker" class="tactical-kicker mono">DUEL 1v1 TERMINÉ</span>
+          <h2 id="duel-result-title" class="victory-title">VICTOIRE DUEL !</h2>
+          <p id="duel-result-sub" class="victory-sub mono">14.20s · Adversaire : 3 restants</p>
+          <span id="duel-result-score" class="duel-result-score mono">SCORE : 1 - 0</span>
+          <button id="btn-duel-rematch" class="primary-btn victory-cta" type="button">REVANCHE (NOUVEAU CUBE)</button>
+          <button id="btn-duel-exit" class="ghost-btn victory-replay" type="button">Quitter le Duel</button>
         </div>
       </div>
     </div>
