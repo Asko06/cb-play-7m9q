@@ -17,9 +17,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-CL0hrwL0.js"></script>
+    <script type="module" crossorigin src="./assets/index-CyOKmoA9.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DPojxoVi.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-bzxEybcm.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-D7SW0Bbn.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -145,6 +145,15 @@
       </div>
 
       <div id="duel-countdown" class="duel-countdown hidden mono" aria-live="assertive">3</div>
+
+      <div id="guided-tuto-banner" class="guided-tuto-banner hidden" role="status" aria-live="polite">
+        <div class="guided-tuto-head">
+          <span id="guided-tuto-title" class="guided-tuto-title mono">DÉMO · BUTÉES LASER</span>
+          <span id="guided-tuto-step" class="guided-tuto-step mono">ÉTAPE 1 / 2</span>
+          <button id="btn-guided-skip" class="guided-tuto-skip mono" type="button">Passer</button>
+        </div>
+        <p id="guided-tuto-prompt" class="guided-tuto-prompt"></p>
+      </div>
 
       <header class="hud-top">
         <button id="btn-levels" class="pill-btn" type="button" aria-label="Choisir un niveau">
@@ -579,6 +588,11 @@
             </div>
 
             <div class="settings-row">
+              <span class="settings-label">Musique spatiale</span>
+              <button id="btn-settings-music" class="settings-toggle-btn mono" type="button" aria-pressed="true">Activée</button>
+            </div>
+
+            <div class="settings-row">
               <span class="settings-label">Vibrations</span>
               <button id="btn-settings-haptics" class="settings-toggle-btn mono" type="button" aria-pressed="true">Activées</button>
             </div>
@@ -615,6 +629,7 @@
             <button id="btn-tutorial-next" class="lb-lvl-step" type="button" aria-label="Fiche suivante">›</button>
           </div>
 
+          <button id="btn-tutorial-try3d" class="ghost-btn tutorial-try3d-btn hidden mono" type="button">ESSAYER EN 3D SUR LE CUBE</button>
           <button id="btn-tutorial-ok" class="primary-btn tutorial-cta" type="button">COMPRIS</button>
         </div>
       </div>
