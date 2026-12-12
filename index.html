@@ -17,9 +17,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-CAv1RChT.js"></script>
+    <script type="module" crossorigin src="./assets/index-_3TaQuRO.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DPojxoVi.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BH2qYHha.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DU2zGjyZ.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -672,6 +672,14 @@
           </div>
 
           <div id="duel-view-setup" class="duel-view">
+            <div id="duel-mmr-banner" class="duel-mmr-banner">
+              <div class="duel-mmr-left">
+                <span id="duel-mmr-tier" class="duel-mmr-tier mono">SILVER</span>
+                <span id="duel-mmr-value" class="duel-mmr-value mono">1000 MMR</span>
+              </div>
+              <span id="duel-mmr-wl" class="duel-mmr-wl mono">0W · 0L</span>
+            </div>
+
             <button id="btn-duel-quick" class="primary-btn tutorial-cta" type="button">MATCH RAPIDE · CLASSÉ MMR</button>
 
             <div class="settings-section">
@@ -788,6 +796,50 @@
               <a id="link-privacy" class="tactical-link-btn mono" href="./privacy.html" target="_blank" rel="noopener">POLITIQUE DE CONFIDENTIALITÉ</a>
               <a id="link-support" class="tactical-link-btn mono" href="./support.html" target="_blank" rel="noopener">SUPPORT &amp; CONTACT</a>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="profile-modal" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Profil et Statistiques">
+        <div class="arcade-shield tactical-panel profile-panel">
+          <div class="tactical-header">
+            <div class="tactical-header-left">
+              <span class="tactical-kicker mono">CUBLYNO // STATS</span>
+              <span id="profile-modal-title" class="tactical-title">PROFIL</span>
+            </div>
+            <button id="btn-profile-close" class="tactical-close-btn" type="button" aria-label="Fermer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="profile-scroll">
+            <div class="profile-hero-row">
+              <div id="profile-rank-badge" class="rank-current-badge" aria-hidden="true"></div>
+              <div class="profile-hero-info">
+                <span id="profile-username" class="profile-username">JOUEUR</span>
+                <span id="profile-rank-label" class="profile-rank-label mono">GRADE I · INITIÉ</span>
+                <span id="profile-streak-label" class="profile-streak-label mono">SÉRIE QUOTIDIENNE · 0J</span>
+              </div>
+            </div>
+
+            <div class="profile-stats-grid">
+              <div class="profile-stat-box">
+                <span class="profile-stat-kicker mono">DUEL ELO</span>
+                <span id="profile-mmr-val" class="profile-stat-val mono">1000</span>
+                <span id="profile-mmr-sub" class="profile-stat-sub mono">SILVER · 0W-0L</span>
+              </div>
+              <div class="profile-stat-box">
+                <span class="profile-stat-kicker mono">CAMPAGNE</span>
+                <span id="profile-cubes-val" class="profile-stat-val mono">0 / 100</span>
+                <span id="profile-crowns-sub" class="profile-stat-sub mono">0 #1 · 0 #2</span>
+              </div>
+            </div>
+
+            <div class="profile-times-header mono">MEILLEURS CHRONOS PAR CUBE</div>
+            <div id="profile-times-list" class="profile-times-list"></div>
           </div>
         </div>
       </div>
