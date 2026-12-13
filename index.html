@@ -31,9 +31,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-B0AEGpKH.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-BF-Uu7g7.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Ck6LBO9S.css">
+    <script type="module" crossorigin src="./assets/index-dQNnShbg.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-DC9oY2qP.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CWfyyvwO.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -276,6 +276,19 @@
         <span id="survival-live-plates" class="survival-pill-plates">0</span>
         <span class="survival-pill-sep">·</span>
         <span id="survival-live-best" class="survival-pill-best">REC 0</span>
+      </div>
+
+      <div id="beat-challenge-banner" class="beat-challenge-banner hidden mono" role="status" aria-live="polite">
+        <svg class="beat-challenge-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" />
+          <circle cx="12" cy="12" r="3" />
+          <line x1="12" y1="2" x2="12" y2="5" />
+          <line x1="12" y1="19" x2="12" y2="22" />
+          <line x1="2" y1="12" x2="5" y2="12" />
+          <line x1="19" y1="12" x2="22" y2="12" />
+        </svg>
+        <span id="beat-challenge-text">DÉFI · BATS 14.20s</span>
+        <button id="btn-beat-challenge-close" class="beat-challenge-close" type="button" aria-label="Fermer le défi">×</button>
       </div>
 
       <div id="combo-pill" class="combo-pill hidden mono" aria-live="off">×3 COMBO</div>
@@ -978,6 +991,24 @@
             </div>
 
             <div id="profile-tab-friends" class="profile-tab-panel hidden">
+              <div class="friend-search-bar">
+                <input
+                  id="friend-search-input"
+                  class="settings-profile-input mono"
+                  type="text"
+                  maxlength="24"
+                  placeholder="Rechercher un pseudo..."
+                  autocomplete="off"
+                  aria-label="Rechercher un joueur par pseudo"
+                />
+                <button id="btn-friend-search" class="settings-toggle-btn is-accent mono" type="button" aria-label="Rechercher">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                </button>
+              </div>
+              <div id="profile-friend-search-results" class="profile-friend-search-results hidden"></div>
               <div id="profile-friends-section" class="profile-friends-section">
                 <div id="profile-friend-requests" class="profile-friend-requests hidden"></div>
                 <div id="profile-friends-list" class="profile-friends-list"></div>
