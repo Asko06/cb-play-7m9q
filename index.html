@@ -17,9 +17,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-Dzs2-dJM.js"></script>
+    <script type="module" crossorigin src="./assets/index-Cglz-h0_.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DPojxoVi.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-IjE1MNYx.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-099yGDGD.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -230,6 +230,16 @@
 
       <div id="combo-pill" class="combo-pill hidden mono" aria-live="off">×3 COMBO</div>
 
+      <div id="coc-pointer" class="coc-pointer hidden" aria-hidden="true">
+        <div class="coc-ring"></div>
+        <div class="coc-hand">
+          <svg viewBox="0 0 36 36" width="44" height="44" fill="none">
+            <path d="M14 4.5a2.5 2.5 0 0 1 5 0V14h1.5a2.3 2.3 0 0 1 2.3 2.3V17h1.4a2.3 2.3 0 0 1 2.3 2.3v1h.8a2.2 2.2 0 0 1 2.2 2.2v3.3c0 4.8-3.6 8.2-8.5 8.2h-2.8c-3.5 0-6.2-1.8-7.9-4.7l-3.4-5.7a2.3 2.3 0 0 1 3.5-2.9L14 23V4.5z" fill="#ffffff" stroke="#06060b" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span id="coc-pointer-label" class="coc-pointer-label mono">TOUCHE ICI !</span>
+      </div>
+
       <div id="rival-flash" class="rival-flash hidden" role="status" aria-live="polite">
         <div class="rival-flash-body">
           <span id="rival-flash-time" class="rival-flash-time mono">7.84s · #1</span>
@@ -301,7 +311,7 @@
           <h2 id="victory-title" class="victory-title">Niveau réussi</h2>
           <p id="victory-sub" class="victory-sub mono">3 coups</p>
           <p id="victory-rival" class="victory-rival hidden"></p>
-          <button id="btn-victory-share" class="share-btn hidden" type="button">Partager mon temps</button>
+          <button id="btn-victory-share" class="share-btn hidden" type="button">DÉFIER UN AMI</button>
           <button id="btn-next" class="primary-btn victory-cta" type="button">Niveau suivant →</button>
           <button id="btn-replay" class="ghost-btn victory-replay" type="button">Rejouer</button>
         </div>
@@ -656,22 +666,25 @@
         </div>
       </div>
 
-      <div id="duel-modal" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Mode Duel 1v1">
+      <div id="duel-modal" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Mode Ranked BO5">
         <div class="arcade-shield tactical-panel duel-panel">
           <div class="tactical-header">
             <div class="tactical-header-left">
-              <span class="tactical-kicker mono">CUBLYNO // LIVE 1v1</span>
-              <span id="duel-modal-title" class="tactical-title">MODE DUEL</span>
+              <span class="tactical-kicker mono">CUBLYNO // RANKED · BO5 (3 MANCHES)</span>
+              <span id="duel-modal-title" class="tactical-title">RANKED</span>
             </div>
-            <button id="btn-duel-close" class="tactical-close-btn" type="button" aria-label="Fermer">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
+            <div class="duel-header-right">
+              <span id="duel-online-pill" class="duel-online-pill mono">● 1 en ligne</span>
+              <button id="btn-duel-close" class="tactical-close-btn" type="button" aria-label="Fermer">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
           </div>
 
-          <div id="duel-view-setup" class="duel-view">
+          <div id="duel-view-setup" class="duel-view duel-scroll-view">
             <div id="duel-mmr-banner" class="duel-mmr-banner">
               <div class="duel-mmr-left">
                 <span id="duel-mmr-tier" class="duel-mmr-tier mono">SILVER</span>
@@ -680,7 +693,17 @@
               <span id="duel-mmr-wl" class="duel-mmr-wl mono">0W · 0L</span>
             </div>
 
-            <button id="btn-duel-quick" class="primary-btn tutorial-cta" type="button">MATCH RAPIDE · CLASSÉ MMR</button>
+            <button id="btn-duel-quick" class="primary-btn tutorial-cta" type="button">TROUVER UN ADVERSAIRE (BO5)</button>
+
+            <div class="duel-hall-section">
+              <div class="duel-hall-head">
+                <span class="settings-label">Salles ouvertes en direct</span>
+                <span id="duel-hall-count" class="duel-hall-count mono">0 salle</span>
+              </div>
+              <div id="duel-hall-list" class="duel-hall-list">
+                <div class="duel-hall-empty mono">Aucune salle ouverte — lance une recherche !</div>
+              </div>
+            </div>
 
             <div class="settings-section">
               <span id="lbl-duel-diff" class="settings-label">Difficulté du cube aléatoire</span>
@@ -691,9 +714,9 @@
               </div>
             </div>
 
-            <button id="btn-duel-create" class="ghost-btn tutorial-cta" type="button">CRÉER UNE SALLE PRIVÉE</button>
+            <div id="lbl-duel-or" class="duel-divider mono">DÉFIER UN AMI (SALLE PRIVÉE)</div>
 
-            <div id="lbl-duel-or" class="duel-divider mono">OU REJOINDRE UN AMI</div>
+            <button id="btn-duel-create" class="ghost-btn tutorial-cta" type="button">CRÉER UNE SALLE PRIVÉE</button>
 
             <div class="duel-join-row">
               <input
@@ -703,7 +726,7 @@
                 maxlength="6"
                 placeholder="CODE (EX: K7M4)"
                 autocomplete="off"
-                aria-label="Code de la salle duel"
+                aria-label="Code de la salle ranked"
               />
               <button id="btn-duel-join" class="settings-toggle-btn is-accent mono" type="button">GO</button>
             </div>
@@ -712,28 +735,32 @@
 
           <div id="duel-view-room" class="duel-view hidden">
             <div class="duel-code-box">
-              <span id="lbl-duel-room-code" class="duel-code-label mono">CODE DE LA SALLE</span>
+              <span id="lbl-duel-room-code" class="duel-code-label mono">CODE DE LA SALLE · BO5 (3 MANCHES)</span>
               <span id="duel-room-code" class="duel-code-value mono">----</span>
-              <button id="btn-duel-copy" class="ghost-btn duel-copy-btn mono" type="button">COPIER LE CODE</button>
+              <div class="duel-code-actions">
+                <button id="btn-duel-share-link" class="primary-btn duel-share-btn mono" type="button">PARTAGER LE LIEN</button>
+                <button id="btn-duel-copy" class="ghost-btn duel-copy-btn mono" type="button">COPIER CODE</button>
+              </div>
             </div>
 
             <div id="duel-room-vs" class="duel-room-vs mono">TOI vs EN ATTENTE…</div>
-            <span id="duel-room-status" class="duel-room-status mono">Partage ce code à ton ami</span>
+            <span id="duel-room-status" class="duel-room-status mono">Partage ce lien ou code à ton ami</span>
 
-            <button id="btn-duel-start" class="primary-btn tutorial-cta hidden" type="button">LANCER LE DUEL</button>
+            <button id="btn-duel-start" class="primary-btn tutorial-cta hidden" type="button">LANCER LE BO5</button>
+            <button id="btn-duel-play-bot" class="ghost-btn tutorial-cta hidden" type="button">JOUER VS BOT MAINTENANT</button>
             <button id="btn-duel-leave" class="ghost-btn duel-leave-btn" type="button">Quitter la salle</button>
           </div>
         </div>
       </div>
 
-      <div id="duel-result-modal" class="victory-overlay hidden" role="dialog" aria-modal="true" aria-label="Résultat du Duel">
+      <div id="duel-result-modal" class="victory-overlay hidden" role="dialog" aria-modal="true" aria-label="Résultat Ranked">
         <div class="victory-card duel-result-card">
-          <span id="duel-result-kicker" class="tactical-kicker mono">DUEL 1v1 TERMINÉ</span>
-          <h2 id="duel-result-title" class="victory-title">VICTOIRE DUEL !</h2>
+          <span id="duel-result-kicker" class="tactical-kicker mono">RANKED BO5</span>
+          <h2 id="duel-result-title" class="victory-title">MANCHE GAGNÉE !</h2>
           <p id="duel-result-sub" class="victory-sub mono">14.20s · Adversaire : 3 restants</p>
-          <span id="duel-result-score" class="duel-result-score mono">SCORE : 1 - 0</span>
-          <button id="btn-duel-rematch" class="primary-btn victory-cta" type="button">REVANCHE (NOUVEAU CUBE)</button>
-          <button id="btn-duel-exit" class="ghost-btn victory-replay" type="button">Quitter le Duel</button>
+          <span id="duel-result-score" class="duel-result-score mono">SÉRIE BO5 : 1 - 0</span>
+          <button id="btn-duel-rematch" class="primary-btn victory-cta" type="button">MANCHE SUIVANTE →</button>
+          <button id="btn-duel-exit" class="ghost-btn victory-replay" type="button">Quitter le Ranked</button>
         </div>
       </div>
 
@@ -820,21 +847,46 @@
               <div id="profile-rank-badge" class="rank-current-badge" aria-hidden="true"></div>
               <div class="profile-hero-info">
                 <span id="profile-username" class="profile-username">JOUEUR</span>
+                <span id="profile-social-badge" class="profile-social-badge mono hidden">@insta</span>
                 <span id="profile-rank-label" class="profile-rank-label mono">GRADE I · INITIÉ</span>
                 <span id="profile-streak-label" class="profile-streak-label mono">SÉRIE QUOTIDIENNE · 0J</span>
               </div>
             </div>
 
+            <div class="profile-custom-section">
+              <span class="settings-label">Choisis ton avatar néon</span>
+              <div id="profile-avatar-grid" class="profile-avatar-grid"></div>
+              <span class="settings-label">Ton @Instagram ou @TikTok (affiché en Ranked)</span>
+              <div class="duel-join-row">
+                <input
+                  id="profile-social-input"
+                  class="settings-profile-input mono"
+                  type="text"
+                  maxlength="25"
+                  placeholder="@ton_insta"
+                  autocomplete="off"
+                  aria-label="Pseudo Instagram ou TikTok"
+                />
+                <button id="btn-profile-social-save" class="settings-toggle-btn is-accent mono" type="button">OK</button>
+              </div>
+              <span id="profile-social-feedback" class="settings-feedback hidden"></span>
+            </div>
+
             <div class="profile-stats-grid">
               <div class="profile-stat-box">
-                <span class="profile-stat-kicker mono">DUEL ELO</span>
+                <span class="profile-stat-kicker mono">RANKED ELO</span>
                 <span id="profile-mmr-val" class="profile-stat-val mono">1000</span>
                 <span id="profile-mmr-sub" class="profile-stat-sub mono">SILVER · 0W-0L</span>
               </div>
               <div class="profile-stat-box">
                 <span class="profile-stat-kicker mono">CAMPAGNE</span>
                 <span id="profile-cubes-val" class="profile-stat-val mono">0 / 100</span>
-                <span id="profile-crowns-sub" class="profile-stat-sub mono">0 #1 · 0 #2</span>
+                <span id="profile-crowns-sub" class="profile-stat-sub mono">0 chronos</span>
+              </div>
+              <div class="profile-stat-box profile-stat-box-wide">
+                <span class="profile-stat-kicker mono">MODE SURVIE · COMBO RUSH</span>
+                <span id="profile-survival-val" class="profile-stat-val mono">0 PLAQUES</span>
+                <span id="profile-survival-sub" class="profile-stat-sub mono">MEILLEURE VAGUE · 0</span>
               </div>
             </div>
 
