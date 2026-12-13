@@ -31,9 +31,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-dQNnShbg.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-DC9oY2qP.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CWfyyvwO.css">
+    <script type="module" crossorigin src="./assets/index-BB4SN4XU.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-Un98OPxN.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-D3FmVM25.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -896,6 +896,7 @@
               <li id="credits-line-3">Merci à tous les bêta-testeurs et joueurs du classement mondial.</li>
             </ul>
             <div class="credits-links">
+              <button id="btn-open-feedback" class="shop-cta-btn mono" type="button">NOTER CUBLYNO &amp; DONNER UN AVIS</button>
               <a id="link-privacy" class="tactical-link-btn mono" href="./privacy.html" target="_blank" rel="noopener">POLITIQUE DE CONFIDENTIALITÉ</a>
               <a id="link-support" class="tactical-link-btn mono" href="./support.html" target="_blank" rel="noopener">SUPPORT &amp; CONTACT</a>
             </div>
@@ -1014,6 +1015,75 @@
                 <div id="profile-friends-list" class="profile-friends-list"></div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+      <div id="feedback-modal" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Noter Cublyno">
+        <div class="arcade-shield tactical-panel feedback-panel">
+          <div class="tactical-header">
+            <div class="tactical-header-left">
+              <span class="tactical-kicker mono">CUBLYNO // TON AVIS</span>
+              <span class="tactical-title">NOTER LE JEU</span>
+            </div>
+            <button id="btn-feedback-close" class="tactical-close-btn" type="button" aria-label="Fermer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="feedback-form-view" class="feedback-body">
+            <p class="feedback-lead">
+              Merci de jouer à <strong>Cublyno</strong> ! Je développe le jeu en indépendant — ta note et tes idées m'aident énormément à l'améliorer.
+            </p>
+            <div id="feedback-stars" class="feedback-stars" role="radiogroup" aria-label="Note sur 5 étoiles">
+              <button class="feedback-star-btn" type="button" data-rating="1" aria-label="1 étoile">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button class="feedback-star-btn" type="button" data-rating="2" aria-label="2 étoiles">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button class="feedback-star-btn" type="button" data-rating="3" aria-label="3 étoiles">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button class="feedback-star-btn" type="button" data-rating="4" aria-label="4 étoiles">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+              <button class="feedback-star-btn" type="button" data-rating="5" aria-label="5 étoiles">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+            </div>
+            <span id="feedback-rating-hint" class="feedback-rating-hint mono">TOUCHE UNE ÉTOILE</span>
+            <textarea
+              id="feedback-comment-input"
+              class="feedback-textarea"
+              rows="3"
+              maxlength="600"
+              placeholder="Un truc à améliorer, un bug ou une idée de nouveau mode ? (optionnel)"
+              aria-label="Ton avis ou suggestion d'amélioration"
+            ></textarea>
+            <button id="btn-feedback-submit" class="primary-btn feedback-submit-btn mono" type="button" disabled>
+              ENVOYER MON AVIS
+            </button>
+            <button id="btn-feedback-later" class="ghost-btn feedback-later-btn mono" type="button">
+              Plus tard
+            </button>
+          </div>
+
+          <div id="feedback-thanks-view" class="feedback-thanks hidden">
+            <div class="feedback-thanks-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <h3 class="feedback-thanks-title">MERCI INFINIMENT !</h3>
+            <p class="feedback-thanks-sub">
+              Ton retour a bien été envoyé au créateur de Cublyno. Grâce à toi, le jeu progresse chaque semaine !
+            </p>
+            <button id="btn-feedback-done" class="primary-btn feedback-submit-btn mono" type="button">
+              RETOUR AU JEU
+            </button>
           </div>
         </div>
       </div>
