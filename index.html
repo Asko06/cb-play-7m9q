@@ -17,9 +17,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-Cglz-h0_.js"></script>
+    <script type="module" crossorigin src="./assets/index-C1Vkgbep.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DPojxoVi.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-099yGDGD.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-C1uIEz5d.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -81,6 +81,15 @@
             autocomplete="nickname"
             placeholder="Ex : Doria"
             aria-label="Ton pseudo"
+          />
+          <input
+            id="profile-gate-social-input"
+            class="profile-input mono"
+            type="text"
+            maxlength="25"
+            autocomplete="off"
+            placeholder="@ton_insta (optionnel)"
+            aria-label="Ton pseudo Instagram ou TikTok (optionnel)"
           />
           <p id="profile-error" class="profile-error hidden" role="alert"></p>
         </div>
@@ -735,7 +744,7 @@
 
           <div id="duel-view-room" class="duel-view hidden">
             <div class="duel-code-box">
-              <span id="lbl-duel-room-code" class="duel-code-label mono">CODE DE LA SALLE · BO5 (3 MANCHES)</span>
+              <span id="lbl-duel-room-code" class="duel-code-label mono">LOBBY RANKED · BO5 (3 MANCHES)</span>
               <span id="duel-room-code" class="duel-code-value mono">----</span>
               <div class="duel-code-actions">
                 <button id="btn-duel-share-link" class="primary-btn duel-share-btn mono" type="button">PARTAGER LE LIEN</button>
@@ -743,12 +752,24 @@
               </div>
             </div>
 
-            <div id="duel-room-vs" class="duel-room-vs mono">TOI vs EN ATTENTE…</div>
-            <span id="duel-room-status" class="duel-room-status mono">Partage ce lien ou code à ton ami</span>
+            <div class="duel-lobby-players">
+              <div id="duel-lobby-me" class="duel-lobby-card">
+                <span id="duel-lobby-me-name" class="duel-lobby-name mono">TOI</span>
+                <span id="duel-lobby-me-ready" class="duel-ready-pill mono">EN ATTENTE</span>
+              </div>
+              <span class="duel-lobby-vs-tag mono">VS</span>
+              <div id="duel-lobby-opp" class="duel-lobby-card">
+                <span id="duel-lobby-opp-name" class="duel-lobby-name mono">EN ATTENTE…</span>
+                <span id="duel-lobby-opp-ready" class="duel-ready-pill mono">---</span>
+              </div>
+            </div>
 
-            <button id="btn-duel-start" class="primary-btn tutorial-cta hidden" type="button">LANCER LE BO5</button>
+            <div id="duel-room-vs" class="duel-room-vs mono hidden">TOI vs EN ATTENTE…</div>
+            <span id="duel-room-status" class="duel-room-status mono">En attente d'un adversaire dans le lobby…</span>
+
+            <button id="btn-duel-start" class="primary-btn tutorial-cta hidden" type="button">JE SUIS PRÊT ✓</button>
             <button id="btn-duel-play-bot" class="ghost-btn tutorial-cta hidden" type="button">JOUER VS BOT MAINTENANT</button>
-            <button id="btn-duel-leave" class="ghost-btn duel-leave-btn" type="button">Quitter la salle</button>
+            <button id="btn-duel-leave" class="ghost-btn duel-leave-btn" type="button">Quitter le lobby</button>
           </div>
         </div>
       </div>
@@ -854,7 +875,13 @@
             </div>
 
             <div class="profile-custom-section">
-              <span class="settings-label">Choisis ton avatar néon</span>
+              <span class="settings-label">Ta photo de profil (galerie / PP Insta)</span>
+              <div class="profile-photo-row">
+                <input id="profile-photo-input" type="file" accept="image/*" class="hidden" />
+                <button id="btn-profile-photo-upload" class="primary-btn profile-photo-btn mono" type="button">IMPORTER MA PHOTO</button>
+                <button id="btn-profile-photo-clear" class="ghost-btn profile-photo-clear mono hidden" type="button">Retirer</button>
+              </div>
+              <span class="settings-label">Ou choisis un avatar néon</span>
               <div id="profile-avatar-grid" class="profile-avatar-grid"></div>
               <span class="settings-label">Ton @Instagram ou @TikTok (affiché en Ranked)</span>
               <div class="duel-join-row">
