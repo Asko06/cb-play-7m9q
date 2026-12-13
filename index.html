@@ -31,9 +31,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-Xt0A2hM3.js"></script>
+    <script type="module" crossorigin src="./assets/index-mfvc8Sbi.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-BF-Uu7g7.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-uKgMNjzA.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Ck6LBO9S.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -609,6 +609,55 @@
           </div>
 
           <div class="settings-scroll">
+            <div class="settings-quick-grid">
+              <div class="settings-quick-tile">
+                <span id="lbl-settings-sound" class="settings-quick-label">Son</span>
+                <button id="btn-settings-sound" class="settings-toggle-btn mono" type="button" aria-pressed="false">Activés</button>
+              </div>
+              <div class="settings-quick-tile">
+                <span id="lbl-settings-music" class="settings-quick-label">Musique</span>
+                <button id="btn-settings-music" class="settings-toggle-btn mono" type="button" aria-pressed="true">Activée</button>
+              </div>
+              <div class="settings-quick-tile">
+                <span id="lbl-settings-haptics" class="settings-quick-label">Vibrations</span>
+                <button id="btn-settings-haptics" class="settings-toggle-btn mono" type="button" aria-pressed="true">Activées</button>
+              </div>
+              <div class="settings-quick-tile">
+                <span id="lbl-settings-fx" class="settings-quick-label">Effets</span>
+                <button id="btn-settings-fx" class="settings-toggle-btn mono" type="button" aria-pressed="false">Complets</button>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <span id="lbl-settings-theme" class="settings-label">Thème du cube</span>
+              <div id="theme-options" class="theme-swatches-row">
+                <button class="theme-dot-btn is-active" type="button" data-theme-id="porcelain-cyan" aria-pressed="true" title="Porcelaine & Cyan">
+                  <span class="theme-swatch" style="background: linear-gradient(135deg, #f2f6fc 45%, #0893ec 100%); box-shadow: 0 0 10px #0893ec"></span>
+                </button>
+                <button class="theme-dot-btn" type="button" data-theme-id="porcelain-gold" aria-pressed="false" title="Porcelaine & Rose">
+                  <span class="theme-swatch" style="background: linear-gradient(135deg, #ff5ce1 55%, #00b4ff 100%); box-shadow: 0 0 10px #ff5ce1"></span>
+                </button>
+                <button class="theme-dot-btn" type="button" data-theme-id="jade-cyber" aria-pressed="false" title="Porcelaine & Jade">
+                  <span class="theme-swatch" style="background: linear-gradient(135deg, #f2f6fc 45%, #0faf78 100%); box-shadow: 0 0 10px #0faf78"></span>
+                </button>
+                <button class="theme-dot-btn" type="button" data-theme-id="carbon-magma" aria-pressed="false" title="Porcelaine & Magma">
+                  <span class="theme-swatch" style="background: linear-gradient(135deg, #f2f6fc 45%, #e0182c 100%); box-shadow: 0 0 10px #ff2a3c"></span>
+                </button>
+                <button class="theme-dot-btn theme-dot-ultimate" type="button" data-theme-id="royal-gold" aria-pressed="false" title="Obsidienne Pure · Bêta">
+                  <span class="theme-swatch" style="background: linear-gradient(135deg, #0d1017 48%, #ffffff 100%); box-shadow: 0 0 12px rgba(255,255,255,0.65)"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <span id="lbl-settings-rot" class="settings-label">Rotation au pouce</span>
+              <div id="rotation-speed-options" class="speed-pills">
+                <button id="btn-rot-soft" class="speed-pill" type="button" data-rot-speed="soft" aria-pressed="false">Douce</button>
+                <button id="btn-rot-normal" class="speed-pill is-active" type="button" data-rot-speed="normal" aria-pressed="true">Normale</button>
+                <button id="btn-rot-fast" class="speed-pill" type="button" data-rot-speed="fast" aria-pressed="false">Rapide</button>
+              </div>
+            </div>
+
             <div class="settings-section">
               <span class="settings-label">Langue / Language</span>
               <div id="lang-options" class="lang-pills">
@@ -620,13 +669,8 @@
               </div>
             </div>
 
-            <div class="settings-row">
-              <span id="lbl-settings-howto" class="settings-label">Comment jouer</span>
-              <button id="btn-settings-tutorial" class="settings-toggle-btn is-accent mono" type="button">Revoir le tuto</button>
-            </div>
-
             <div class="settings-section">
-              <span id="lbl-settings-profile" class="settings-label">Profil joueur</span>
+              <span id="lbl-settings-profile" class="settings-label">Pseudo</span>
               <div class="settings-profile-row">
                 <input
                   id="settings-username-input"
@@ -639,62 +683,6 @@
                 <button id="btn-settings-save-username" class="settings-toggle-btn is-accent" type="button">OK</button>
               </div>
               <span id="settings-username-feedback" class="settings-feedback hidden"></span>
-            </div>
-
-            <div class="settings-section">
-              <span id="lbl-settings-theme" class="settings-label">Thème du cube</span>
-              <div id="theme-options" class="theme-grid">
-                <button class="theme-pill is-active" type="button" data-theme-id="porcelain-cyan" aria-pressed="true">
-                  <span class="theme-swatch" style="background: linear-gradient(135deg, #f2f6fc 45%, #0893ec 100%); box-shadow: 0 0 8px #0893ec"></span>
-                  <span class="theme-pill-name">Porcelaine &amp; Cyan</span>
-                </button>
-                <button class="theme-pill" type="button" data-theme-id="porcelain-gold" aria-pressed="false">
-                  <span class="theme-swatch" style="background: linear-gradient(135deg, #ff5ce1 55%, #00b4ff 100%); box-shadow: 0 0 8px #ff5ce1"></span>
-                  <span class="theme-pill-name">Porcelaine &amp; Rose</span>
-                </button>
-                <button class="theme-pill" type="button" data-theme-id="jade-cyber" aria-pressed="false">
-                  <span class="theme-swatch" style="background: linear-gradient(135deg, #f2f6fc 45%, #0faf78 100%); box-shadow: 0 0 8px #0faf78"></span>
-                  <span class="theme-pill-name">Porcelaine &amp; Jade</span>
-                </button>
-                <button class="theme-pill" type="button" data-theme-id="carbon-magma" aria-pressed="false">
-                  <span class="theme-swatch" style="background: linear-gradient(135deg, #f2f6fc 45%, #e0182c 100%); box-shadow: 0 0 8px #ff2a3c"></span>
-                  <span class="theme-pill-name">Porcelaine &amp; Magma</span>
-                </button>
-                <button class="theme-pill theme-pill-ultimate" type="button" data-theme-id="royal-gold" aria-pressed="false">
-                  <span class="theme-swatch" style="background: linear-gradient(135deg, #0d1017 48%, #ffffff 100%); box-shadow: 0 0 10px rgba(255,255,255,0.6)"></span>
-                  <span class="theme-pill-name">Obsidienne Pure · Ultime</span>
-                </button>
-              </div>
-              <button id="btn-open-shop" class="ghost-btn shop-entry-btn mono" type="button">PACK FONDATEUR · SANS PUB + SKIN ULTIME</button>
-            </div>
-
-            <div class="settings-section">
-              <span id="lbl-settings-rot" class="settings-label">Rotation au pouce</span>
-              <div id="rotation-speed-options" class="speed-pills">
-                <button id="btn-rot-soft" class="speed-pill" type="button" data-rot-speed="soft" aria-pressed="false">Douce</button>
-                <button id="btn-rot-normal" class="speed-pill is-active" type="button" data-rot-speed="normal" aria-pressed="true">Normale</button>
-                <button id="btn-rot-fast" class="speed-pill" type="button" data-rot-speed="fast" aria-pressed="false">Rapide</button>
-              </div>
-            </div>
-
-            <div class="settings-row">
-              <span id="lbl-settings-sound" class="settings-label">Effets sonores</span>
-              <button id="btn-settings-sound" class="settings-toggle-btn mono" type="button" aria-pressed="false">Activés</button>
-            </div>
-
-            <div class="settings-row">
-              <span id="lbl-settings-music" class="settings-label">Musique spatiale</span>
-              <button id="btn-settings-music" class="settings-toggle-btn mono" type="button" aria-pressed="true">Activée</button>
-            </div>
-
-            <div class="settings-row">
-              <span id="lbl-settings-haptics" class="settings-label">Vibrations</span>
-              <button id="btn-settings-haptics" class="settings-toggle-btn mono" type="button" aria-pressed="true">Activées</button>
-            </div>
-
-            <div class="settings-row">
-              <span id="lbl-settings-fx" class="settings-label">Effets d'écran</span>
-              <button id="btn-settings-fx" class="settings-toggle-btn mono" type="button" aria-pressed="false">Complets</button>
             </div>
           </div>
         </div>
