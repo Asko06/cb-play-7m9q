@@ -17,9 +17,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-C1Vkgbep.js"></script>
+    <script type="module" crossorigin src="./assets/index-iODksUnb.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DPojxoVi.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-C1uIEz5d.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CDSuKEn1.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -464,7 +464,7 @@
             <button id="btn-lb-share" class="lb-share-btn hidden" type="button">Partager</button>
           </div>
 
-          <div class="lb-tabs lb-tabs-5 arcade-tabs" role="tablist">
+          <div class="lb-tabs lb-tabs-6 arcade-tabs" role="tablist">
             <button id="btn-lb-tab-daily" class="lb-tab arcade-tab-btn" type="button" role="tab" aria-selected="false">
               <span>JOUR</span>
             </button>
@@ -475,7 +475,10 @@
               <span>GÉNÉRAL</span>
             </button>
             <button id="btn-lb-tab-duel" class="lb-tab arcade-tab-btn" type="button" role="tab" aria-selected="false">
-              <span>DUEL</span>
+              <span>RANKED</span>
+            </button>
+            <button id="btn-lb-tab-survival" class="lb-tab arcade-tab-btn" type="button" role="tab" aria-selected="false">
+              <span>SURVIE</span>
             </button>
             <button id="btn-lb-tab-ranks" class="lb-tab arcade-tab-btn" type="button" role="tab" aria-selected="false">
               <span>GRADES</span>
@@ -493,6 +496,15 @@
               <span id="leaderboard-duel-title" class="lb-duel-title mono"></span>
               <span id="leaderboard-duel-sub" class="lb-duel-sub"></span>
             </div>
+          </div>
+
+          <div id="lb-player-card" class="lb-player-card hidden" role="status">
+            <div id="lb-player-card-avatar" class="arcade-lb-avatar mono"></div>
+            <div class="lb-player-card-body">
+              <span id="lb-player-card-name" class="lb-player-card-name"></span>
+              <span id="lb-player-card-stats" class="lb-player-card-stats mono"></span>
+            </div>
+            <button id="btn-lb-player-card-close" class="tactical-close-btn lb-player-card-close" type="button" aria-label="Fermer">×</button>
           </div>
 
           <div id="rank-progression-card" class="rank-card rank-card-lb hidden">
@@ -715,11 +727,11 @@
             </div>
 
             <div class="settings-section">
-              <span id="lbl-duel-diff" class="settings-label">Difficulté du cube aléatoire</span>
+              <span id="lbl-duel-diff" class="settings-label">Difficulté (salle privée)</span>
               <div id="duel-diff-options" class="speed-pills">
-                <button id="btn-duel-diff-fast" class="speed-pill" type="button" data-duel-diff="fast" aria-pressed="false">Rapide 2×2</button>
-                <button id="btn-duel-diff-classic" class="speed-pill is-active" type="button" data-duel-diff="classic" aria-pressed="true">Classique 3×3</button>
-                <button id="btn-duel-diff-expert" class="speed-pill" type="button" data-duel-diff="expert" aria-pressed="false">Expert 3×3</button>
+                <button id="btn-duel-diff-fast" class="speed-pill" type="button" data-duel-diff="fast" aria-pressed="false">Facile</button>
+                <button id="btn-duel-diff-classic" class="speed-pill is-active" type="button" data-duel-diff="classic" aria-pressed="true">Normal</button>
+                <button id="btn-duel-diff-expert" class="speed-pill" type="button" data-duel-diff="expert" aria-pressed="false">Difficile</button>
               </div>
             </div>
 
