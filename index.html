@@ -17,9 +17,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-C38QDWg6.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-DPojxoVi.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-SyNnXlmg.css">
+    <script type="module" crossorigin src="./assets/index-DP7I-byK.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-BF-Uu7g7.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-C3OLKPZq.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -129,12 +129,23 @@
         </div>
 
         <div class="home-bottom-cue">
+          <div id="home-face-dots" class="home-face-dots" role="tablist" aria-label="Faces du cube">
+            <button class="home-face-dot mono" type="button" data-home-face="modes" aria-selected="false">
+              <span class="home-dot-pip"></span><span>MODES</span>
+            </button>
+            <button class="home-face-dot mono is-active" type="button" data-home-face="front" aria-selected="true">
+              <span class="home-dot-pip"></span><span>ACCUEIL</span>
+            </button>
+            <button class="home-face-dot mono" type="button" data-home-face="system" aria-selected="false">
+              <span class="home-dot-pip"></span><span>SYSTÈME</span>
+            </button>
+          </div>
           <div class="home-cue-actions">
             <button id="btn-home-duel" class="home-duel-btn mono" type="button">DUEL 1v1 EN DIRECT</button>
             <button id="btn-home-flip" class="home-flip-btn mono" type="button" title="Tourner sur la face Extras">EXTRAS ↻</button>
           </div>
           <span id="home-play-sub" class="home-cue-level mono">CAMPAGNE · NIVEAU 01</span>
-          <span class="home-cue-hint mono">TOUCHE UNE PLAQUE · GLISSE POUR VOIR BOUTIQUE &amp; TUTO</span>
+          <span class="home-cue-hint mono">TOUCHE UNE PLAQUE · GLISSE POUR TOURNER LE CUBE</span>
         </div>
       </div>
 
@@ -235,6 +246,14 @@
           <div id="hud-timer-fill" class="timer-fill"></div>
         </div>
         <span id="timer-bonus-pop" class="timer-bonus-pop hidden mono">+1.5s</span>
+      </div>
+
+      <div id="survival-live-pill" class="survival-live-pill hidden mono" aria-live="polite">
+        <span id="survival-live-wave" class="survival-pill-wave">VAGUE 1</span>
+        <span class="survival-pill-sep">·</span>
+        <span id="survival-live-plates" class="survival-pill-plates">⚡ 0</span>
+        <span class="survival-pill-sep">·</span>
+        <span id="survival-live-best" class="survival-pill-best">REC 0</span>
       </div>
 
       <div id="combo-pill" class="combo-pill hidden mono" aria-live="off">×3 COMBO</div>
@@ -461,16 +480,13 @@
 
           <div class="lb-shield-subrow">
             <span id="leaderboard-mode-badge" class="lb-mode-badge mono">En ligne</span>
-            <button id="btn-lb-share" class="lb-share-btn hidden" type="button">Partager</button>
+            <div class="lb-subrow-right">
+              <button id="btn-lb-tab-ranks" class="lb-ranks-pill mono" type="button" role="tab" aria-selected="false">GRADES</button>
+              <button id="btn-lb-share" class="lb-share-btn hidden" type="button">Partager</button>
+            </div>
           </div>
 
-          <div class="lb-tabs lb-tabs-6 arcade-tabs" role="tablist">
-            <button id="btn-lb-tab-daily" class="lb-tab arcade-tab-btn" type="button" role="tab" aria-selected="false">
-              <span>JOUR</span>
-            </button>
-            <button id="btn-lb-tab-level" class="lb-tab arcade-tab-btn is-active" type="button" role="tab" aria-selected="true">
-              <span id="lb-tab-level-label">NIV. 01</span>
-            </button>
+          <div class="lb-tabs lb-tabs-5 arcade-tabs" role="tablist">
             <button id="btn-lb-tab-global" class="lb-tab arcade-tab-btn" type="button" role="tab" aria-selected="false">
               <span>GÉNÉRAL</span>
             </button>
@@ -480,8 +496,11 @@
             <button id="btn-lb-tab-survival" class="lb-tab arcade-tab-btn" type="button" role="tab" aria-selected="false">
               <span>SURVIE</span>
             </button>
-            <button id="btn-lb-tab-ranks" class="lb-tab arcade-tab-btn" type="button" role="tab" aria-selected="false">
-              <span>GRADES</span>
+            <button id="btn-lb-tab-daily" class="lb-tab arcade-tab-btn" type="button" role="tab" aria-selected="false">
+              <span>JOUR</span>
+            </button>
+            <button id="btn-lb-tab-level" class="lb-tab arcade-tab-btn is-active" type="button" role="tab" aria-selected="true">
+              <span id="lb-tab-level-label">NIV. 01</span>
             </button>
           </div>
 
