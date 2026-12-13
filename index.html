@@ -31,9 +31,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-Nwf41TE8.js"></script>
+    <script type="module" crossorigin src="./assets/index-BCcoslE7.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-BF-Uu7g7.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-NWeCV4Gp.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-D9sYnyqJ.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -175,6 +175,17 @@
             <span id="duel-opp-name" class="duel-side-name">RIVAL</span>
           </div>
           <div class="duel-bar-track"><div id="duel-opp-fill" class="duel-bar-fill is-opp"></div></div>
+        </div>
+      </div>
+
+      <div id="friend-challenge-toast" class="friend-challenge-toast hidden" role="alertdialog" aria-live="assertive">
+        <div class="friend-challenge-info">
+          <span class="friend-challenge-kicker mono">DÉFI 1v1 EN DIRECT</span>
+          <span id="friend-challenge-text" class="friend-challenge-text">Un ami te défie en BO5 !</span>
+        </div>
+        <div class="friend-challenge-actions">
+          <button id="btn-friend-challenge-accept" class="friend-challenge-accept mono" type="button">ACCEPTER</button>
+          <button id="btn-friend-challenge-dismiss" class="tactical-close-btn lb-player-card-close" type="button" aria-label="Refuser">×</button>
         </div>
       </div>
 
@@ -534,6 +545,7 @@
               <span id="lb-player-card-name" class="lb-player-card-name"></span>
               <span id="lb-player-card-stats" class="lb-player-card-stats mono"></span>
             </div>
+            <button id="btn-lb-player-friend" class="lb-player-friend-btn mono hidden" type="button">+ AMI</button>
             <button id="btn-lb-player-card-close" class="tactical-close-btn lb-player-card-close" type="button" aria-label="Fermer">×</button>
           </div>
 
@@ -914,6 +926,15 @@
                 <span id="profile-rank-label" class="profile-rank-label mono">GRADE I · INITIÉ</span>
                 <span id="profile-streak-label" class="profile-streak-label mono">SÉRIE QUOTIDIENNE · 0J</span>
               </div>
+            </div>
+
+            <div id="profile-friends-section" class="profile-friends-section">
+              <div class="profile-friends-head">
+                <span class="settings-label">AMIS &amp; DÉFIS DIRECTS</span>
+                <span id="profile-friends-count" class="profile-friends-count mono">0</span>
+              </div>
+              <div id="profile-friend-requests" class="profile-friend-requests hidden"></div>
+              <div id="profile-friends-list" class="profile-friends-list"></div>
             </div>
 
             <div class="profile-custom-section">
