@@ -37,11 +37,11 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-pKu5BIdc.js"></script>
+    <script type="module" crossorigin src="./assets/index-Cqrqx9J3.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DSwqiZn6.js">
     <link rel="modulepreload" crossorigin href="./assets/render-C-8m-cyl.js">
     <link rel="modulepreload" crossorigin href="./assets/supabase-D7xc5kSq.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CBKtrC8D.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-xNdFotaG.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -475,8 +475,8 @@
             </div>
             <div class="gd-top-tools">
               <button id="btn-gd-hunt" class="gd-tool-btn is-hunt" type="button">CONQUÊTE</button>
-              <button id="btn-gd-daily" class="gd-tool-btn is-daily" type="button">DÉFI DU JOUR</button>
-              <button id="btn-gd-grid-toggle" class="gd-tool-btn" type="button" aria-pressed="false">GRILLE</button>
+              <button id="btn-gd-daily" class="gd-tool-btn is-daily hidden" type="button">DÉFI DU JOUR</button>
+              <button id="btn-gd-grid-toggle" class="gd-tool-btn hidden" type="button" aria-pressed="false">GRILLE</button>
             </div>
           </div>
 
@@ -491,7 +491,10 @@
               <div id="gd-card" class="gd-hero-card">
                 <div class="gd-card-top">
                   <span id="gd-card-chapter" class="gd-chapter-tag mono">INITIATION</span>
-                  <span id="gd-card-size" class="gd-size-tag mono">3×3</span>
+                  <div class="gd-card-top-right">
+                    <span id="gd-card-status" class="gd-card-status mono">À FAIRE</span>
+                    <span id="gd-card-size" class="gd-size-tag mono">3×3</span>
+                  </div>
                 </div>
 
                 <div id="gd-card-iso" class="gd-iso-stage" aria-hidden="true"></div>
