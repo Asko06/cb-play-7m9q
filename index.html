@@ -31,9 +31,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-BB4SN4XU.js"></script>
+    <script type="module" crossorigin src="./assets/index-B09NZuzt.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-Un98OPxN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-D3FmVM25.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bxuqfrw6.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -390,6 +390,9 @@
           </div>
           <h2 id="timeout-title" class="victory-title">Temps écoulé</h2>
           <p id="timeout-sub" class="victory-sub mono">Il restait 2 plaques</p>
+          <button id="btn-survival-revive" class="revive-btn hidden mono" type="button">
+            SECONDE CHANCE · +10s
+          </button>
           <button id="btn-timeout-restart" class="primary-btn victory-cta" type="button">Recommencer ↻</button>
         </div>
       </div>
@@ -656,8 +659,14 @@
                 <button class="theme-dot-btn" type="button" data-theme-id="carbon-magma" aria-pressed="false" title="Porcelaine & Magma">
                   <span class="theme-swatch" style="background: linear-gradient(135deg, #f2f6fc 45%, #e0182c 100%); box-shadow: 0 0 10px #ff2a3c"></span>
                 </button>
-                <button class="theme-dot-btn theme-dot-ultimate" type="button" data-theme-id="royal-gold" aria-pressed="false" title="Obsidienne Pure · Bêta">
+                <button id="btn-theme-ultimate" class="theme-dot-btn theme-dot-ultimate is-locked" type="button" data-theme-id="royal-gold" aria-pressed="false" title="Obsidienne Pure · Pack Fondateur 4,99 €">
                   <span class="theme-swatch" style="background: linear-gradient(135deg, #0d1017 48%, #ffffff 100%); box-shadow: 0 0 12px rgba(255,255,255,0.65)"></span>
+                  <span id="theme-ultimate-lock" class="theme-lock-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="11" width="16" height="9" rx="2" />
+                      <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
+                    </svg>
+                  </span>
                 </button>
               </div>
             </div>
@@ -867,9 +876,12 @@
               <li id="shop-perk-3">Soutien direct au créateur indépendant</li>
             </ul>
             <button id="btn-shop-preview-ultimate" class="shop-cta-btn mono" type="button">
-              ÉQUIPER L'APERÇU (BÊTA)
+              DÉBLOQUER · 4,99 €
             </button>
-            <span id="shop-note" class="shop-note mono">Achat App Store &amp; Google Play activé au lancement</span>
+            <button id="btn-shop-restore" class="ghost-btn shop-restore-btn mono" type="button">
+              Restaurer mes achats
+            </button>
+            <span id="shop-note" class="shop-note mono">Paiement unique App Store &amp; Google Play · Sans abonnement</span>
           </div>
         </div>
       </div>
