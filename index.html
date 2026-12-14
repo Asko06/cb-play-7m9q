@@ -37,11 +37,11 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-CwJrJrVy.js"></script>
+    <script type="module" crossorigin src="./assets/index-BMqbVsi0.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DSwqiZn6.js">
     <link rel="modulepreload" crossorigin href="./assets/render-C-8m-cyl.js">
     <link rel="modulepreload" crossorigin href="./assets/supabase-D7xc5kSq.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-pqNMzX3R.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BUz1l3D8.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -445,12 +445,22 @@
               <span class="tactical-kicker mono">CUBLYNO // SYSTEM</span>
               <span id="drawer-title" class="tactical-title">SÉLECTION CUBE</span>
             </div>
-            <button id="btn-drawer-close" class="tactical-close-btn" type="button" aria-label="Fermer">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
+            <div class="drawer-header-actions">
+              <button id="btn-gd-grid-toggle" class="tactical-close-btn drawer-grid-icon-btn" type="button" aria-pressed="false" aria-label="Vue grille des 100 niveaux" title="Vue grille 100 niveaux">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+              </button>
+              <button id="btn-drawer-close" class="tactical-close-btn" type="button" aria-label="Fermer">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
           </div>
 
           <button id="btn-drawer-continue" class="drawer-continue-btn" type="button">
@@ -476,7 +486,6 @@
             <div class="gd-top-tools">
               <button id="btn-gd-hunt" class="gd-tool-btn is-hunt" type="button">CONQUÊTE</button>
               <button id="btn-gd-daily" class="gd-tool-btn is-daily hidden" type="button">DÉFI DU JOUR</button>
-              <button id="btn-gd-grid-toggle" class="gd-tool-btn hidden" type="button" aria-pressed="false">GRILLE</button>
             </div>
           </div>
 
