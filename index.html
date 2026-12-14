@@ -27,15 +27,21 @@
     <meta name="twitter:description" content="Démonte le cube 3D, prends le #1 mondial, défie tes amis en Ranked BO5 ou survis aux vagues !" />
     <meta name="twitter:image" content="https://cublyno.com/icons/og-share.jpg" />
     <title>Cublyno — Cube Puzzle 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
     <style>
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-BLW2tcMg.js"></script>
+    <script type="module" crossorigin src="./assets/index-pKu5BIdc.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DSwqiZn6.js">
     <link rel="modulepreload" crossorigin href="./assets/render-C-8m-cyl.js">
     <link rel="modulepreload" crossorigin href="./assets/supabase-D7xc5kSq.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DjEArEHZ.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CBKtrC8D.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -212,6 +218,9 @@
           <span class="brand-dot"></span>
           <span id="hud-level-code" class="mono">01 / 100</span>
           <span id="hud-level-name" class="level-name">Premier Glissement</span>
+          <svg class="hud-levels-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
         </button>
 
         <div class="hud-top-actions">
@@ -444,7 +453,15 @@
             </button>
           </div>
 
-          <div id="prestige-switcher" class="prestige-switcher mono" role="tablist" aria-label="Sélecteur de Prestige"></div>
+          <button id="btn-drawer-continue" class="drawer-continue-btn" type="button">
+            <span class="drawer-continue-left">
+              <span class="drawer-continue-kicker">REPRENDRE LA CAMPAGNE</span>
+              <span id="drawer-continue-label" class="drawer-continue-title">Niveau 01 · Premier Glissement</span>
+            </span>
+            <span class="drawer-continue-cta">JOUER →</span>
+          </button>
+
+          <div id="prestige-switcher" class="prestige-switcher" role="tablist" aria-label="Sélecteur de Prestige"></div>
 
           <div class="gd-top-bar">
             <div class="gd-progress-bar-box">
