@@ -37,11 +37,11 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-DLBeYQCl.js"></script>
+    <script type="module" crossorigin src="./assets/index-X69hPoEJ.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DSwqiZn6.js">
     <link rel="modulepreload" crossorigin href="./assets/render-C-8m-cyl.js">
     <link rel="modulepreload" crossorigin href="./assets/supabase-D7xc5kSq.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Cc-XUWhe.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-6o4t2Kiq.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -555,20 +555,21 @@
               <span class="tactical-kicker mono">CUBLYNO // RANKING</span>
               <span id="lb-title" class="tactical-title">CLASSEMENT</span>
             </div>
-            <button id="btn-leaderboard-close" class="tactical-close-btn" type="button" aria-label="Fermer">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
+            <div class="drawer-header-actions">
+              <button id="btn-lb-share" class="lb-share-btn hidden" type="button">Partager</button>
+              <button id="btn-lb-tab-ranks" class="lb-ranks-pill" type="button" role="tab" aria-selected="false">PRESTIGES</button>
+              <button id="btn-leaderboard-close" class="tactical-close-btn" type="button" aria-label="Fermer">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
           </div>
 
-          <div class="lb-shield-subrow">
+          <div class="lb-shield-subrow hidden">
             <span id="leaderboard-mode-badge" class="lb-mode-badge mono">En ligne</span>
-            <div class="lb-subrow-right">
-              <button id="btn-lb-tab-ranks" class="lb-ranks-pill mono" type="button" role="tab" aria-selected="false">PRESTIGES</button>
-              <button id="btn-lb-share" class="lb-share-btn hidden" type="button">Partager</button>
-            </div>
+            <div class="lb-subrow-right"></div>
           </div>
 
           <div class="lb-tabs lb-tabs-5 arcade-tabs" role="tablist">
