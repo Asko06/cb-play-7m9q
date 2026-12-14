@@ -31,9 +31,11 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-D9PERz6F.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-BhLV-sO2.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CyW-IHsL.css">
+    <script type="module" crossorigin src="./assets/index-BLW2tcMg.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-DSwqiZn6.js">
+    <link rel="modulepreload" crossorigin href="./assets/render-C-8m-cyl.js">
+    <link rel="modulepreload" crossorigin href="./assets/supabase-D7xc5kSq.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DjEArEHZ.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -442,6 +444,8 @@
             </button>
           </div>
 
+          <div id="prestige-switcher" class="prestige-switcher mono" role="tablist" aria-label="Sélecteur de Prestige"></div>
+
           <div class="gd-top-bar">
             <div class="gd-progress-bar-box">
               <div class="gd-progress-head">
@@ -532,7 +536,7 @@
           <div class="lb-shield-subrow">
             <span id="leaderboard-mode-badge" class="lb-mode-badge mono">En ligne</span>
             <div class="lb-subrow-right">
-              <button id="btn-lb-tab-ranks" class="lb-ranks-pill mono" type="button" role="tab" aria-selected="false">GRADES</button>
+              <button id="btn-lb-tab-ranks" class="lb-ranks-pill mono" type="button" role="tab" aria-selected="false">PRESTIGES</button>
               <button id="btn-lb-share" class="lb-share-btn hidden" type="button">Partager</button>
             </div>
           </div>
@@ -593,6 +597,7 @@
             </div>
             <div class="rank-bar-track"><div id="rank-bar-fill" class="rank-bar-fill"></div></div>
             <div id="rank-tiers-grid" class="rank-tiers-grid rank-tiers-grid-lb"></div>
+            <button id="btn-advance-prestige" class="primary-btn prestige-advance-btn hidden mono" type="button">PASSER PRESTIGE</button>
           </div>
 
           <div id="leaderboard-list" class="arcade-lb-list"></div>
