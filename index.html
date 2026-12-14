@@ -31,9 +31,9 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-BKam3pCv.js"></script>
+    <script type="module" crossorigin src="./assets/index-D9PERz6F.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-BhLV-sO2.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DkrWb5nt.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CyW-IHsL.css">
   </head>
   <body>
     <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
@@ -578,6 +578,7 @@
               <span id="lb-player-card-name" class="lb-player-card-name"></span>
               <span id="lb-player-card-stats" class="lb-player-card-stats mono"></span>
             </div>
+            <button id="btn-lb-player-profile" class="lb-player-profile-btn mono" type="button">PROFIL</button>
             <button id="btn-lb-player-friend" class="lb-player-friend-btn mono hidden" type="button">+ AMI</button>
             <button id="btn-lb-player-card-close" class="tactical-close-btn lb-player-card-close" type="button" aria-label="Fermer">×</button>
           </div>
@@ -1047,6 +1048,55 @@
           </div>
         </div>
       </div>
+      <div id="player-inspect-modal" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Profil joueur">
+        <aside class="drawer-panel tactical-panel inspect-panel">
+          <div class="tactical-header">
+            <div class="inspect-header-left">
+              <span id="inspect-avatar" class="arcade-lb-avatar inspect-avatar"></span>
+              <div class="inspect-identity">
+                <span id="inspect-name" class="tactical-title">JOUEUR</span>
+                <span id="inspect-sub" class="inspect-sub mono">Chargement...</span>
+              </div>
+            </div>
+            <button id="btn-inspect-close" class="tactical-close-btn" type="button" aria-label="Fermer">×</button>
+          </div>
+
+          <div id="inspect-actions" class="inspect-actions hidden">
+            <button id="btn-inspect-friend" class="inspect-action-btn is-secondary mono" type="button">+ AJOUTER EN AMI</button>
+            <button id="btn-inspect-challenge" class="inspect-action-btn is-primary mono" type="button">DÉFIER EN BO5</button>
+          </div>
+
+          <div class="inspect-stats-grid mono">
+            <div class="inspect-stat-box">
+              <span class="inspect-stat-label">MMR RANKED</span>
+              <span id="inspect-mmr-val" class="inspect-stat-val">--</span>
+              <span id="inspect-mmr-sub" class="inspect-stat-sub">Non classé</span>
+            </div>
+            <div class="inspect-stat-box">
+              <span class="inspect-stat-label">CLASSEMENT</span>
+              <span id="inspect-rank-val" class="inspect-stat-val">--</span>
+              <span id="inspect-rank-sub" class="inspect-stat-sub">0 Top 1 · 0 Top 2</span>
+            </div>
+            <div class="inspect-stat-box">
+              <span class="inspect-stat-label">NIVEAUX</span>
+              <span id="inspect-levels-val" class="inspect-stat-val">0</span>
+              <span id="inspect-levels-sub" class="inspect-stat-sub">chronos validés</span>
+            </div>
+            <div class="inspect-stat-box">
+              <span class="inspect-stat-label">SÉRIE DÉFI</span>
+              <span id="inspect-streak-val" class="inspect-stat-val">0J</span>
+              <span id="inspect-streak-sub" class="inspect-stat-sub">Défi du Jour</span>
+            </div>
+          </div>
+
+          <div class="inspect-times-head mono">
+            <span>MEILLEURS CHRONOS</span>
+            <span class="inspect-times-hint">Touche un niveau pour le battre</span>
+          </div>
+          <div id="inspect-times-list" class="inspect-times-list"></div>
+        </aside>
+      </div>
+
       <div id="feedback-modal" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Noter Cublyno">
         <div class="arcade-shield tactical-panel feedback-panel">
           <div class="tactical-header">
