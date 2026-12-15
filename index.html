@@ -37,51 +37,13 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-sa3XrmHF.js"></script>
+    <script type="module" crossorigin src="./assets/index-D012YSp5.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DSwqiZn6.js">
     <link rel="modulepreload" crossorigin href="./assets/render-C-8m-cyl.js">
     <link rel="modulepreload" crossorigin href="./assets/supabase-D7xc5kSq.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CDjIYgdg.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DWIKkagw.css">
   </head>
   <body>
-    <div id="access-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Accès privé">
-      <div class="gate-card">
-        <div class="gate-lock-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="11" width="16" height="9" rx="2.5" />
-            <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
-          </svg>
-        </div>
-        <h1 class="gate-title">Accès privé</h1>
-        <div class="gate-dots" aria-label="Code PIN à 4 chiffres">
-          <span class="gate-dot"></span>
-          <span class="gate-dot"></span>
-          <span class="gate-dot"></span>
-          <span class="gate-dot"></span>
-        </div>
-        <div class="gate-keypad">
-          <button class="gate-key" type="button" data-pin-key="1">1</button>
-          <button class="gate-key" type="button" data-pin-key="2">2</button>
-          <button class="gate-key" type="button" data-pin-key="3">3</button>
-          <button class="gate-key" type="button" data-pin-key="4">4</button>
-          <button class="gate-key" type="button" data-pin-key="5">5</button>
-          <button class="gate-key" type="button" data-pin-key="6">6</button>
-          <button class="gate-key" type="button" data-pin-key="7">7</button>
-          <button class="gate-key" type="button" data-pin-key="8">8</button>
-          <button class="gate-key" type="button" data-pin-key="9">9</button>
-          <span class="gate-key-spacer" aria-hidden="true"></span>
-          <button class="gate-key" type="button" data-pin-key="0">0</button>
-          <button class="gate-key gate-key-action" type="button" data-pin-key="back" aria-label="Effacer">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 6H9l-6 6 6 6h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2z" />
-              <line x1="17" y1="10" x2="13" y2="14" />
-              <line x1="13" y1="10" x2="17" y2="14" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-
     <div id="profile-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Choix du pseudo">
       <form id="profile-form" class="gate-card profile-card" novalidate>
         <div class="gate-lock-icon" aria-hidden="true">
@@ -158,13 +120,13 @@
         <div class="home-bottom-cue">
           <div id="home-face-dots" class="home-face-dots" role="tablist" aria-label="Faces du cube">
             <button class="home-face-dot mono" type="button" data-home-face="modes" aria-selected="false">
-              <span class="home-dot-pip"></span><span>MODES</span>
+              <span class="home-dot-pip"></span><span id="home-dot-modes-label">MODES</span>
             </button>
             <button class="home-face-dot mono is-active" type="button" data-home-face="front" aria-selected="true">
-              <span class="home-dot-pip"></span><span>ACCUEIL</span>
+              <span class="home-dot-pip"></span><span id="home-dot-home-label">ACCUEIL</span>
             </button>
             <button class="home-face-dot mono" type="button" data-home-face="system" aria-selected="false">
-              <span class="home-dot-pip"></span><span>SYSTÈME</span>
+              <span class="home-dot-pip"></span><span id="home-dot-system-label">SYSTÈME</span>
             </button>
           </div>
           <button id="home-profile-pill" class="home-profile-card mono" type="button" aria-label="Ouvrir mon profil">
@@ -469,7 +431,7 @@
               <span id="drawer-continue-kicker" class="drawer-continue-kicker">REPRENDRE LA CAMPAGNE</span>
               <span id="drawer-continue-label" class="drawer-continue-title">Niveau 01 · Premier Glissement</span>
             </span>
-            <span class="drawer-continue-cta">JOUER →</span>
+            <span id="drawer-continue-cta" class="drawer-continue-cta">JOUER →</span>
           </button>
 
           <div id="prestige-switcher" class="prestige-switcher" role="tablist" aria-label="Sélecteur de Prestige"></div>
@@ -580,7 +542,7 @@
               <span>RANKED</span>
             </button>
             <button id="btn-lb-tab-survival" class="lb-tab arcade-tab-btn" type="button" role="tab" aria-selected="false">
-              <span>SURVIE</span>
+              <span id="lb-tab-survival-label">SURVIE</span>
             </button>
             <button id="btn-lb-tab-daily" class="lb-tab arcade-tab-btn" type="button" role="tab" aria-selected="false">
               <span>JOUR</span>
@@ -598,7 +560,7 @@
 
           <div id="leaderboard-duel-card" class="lb-duel-card hidden">
             <div id="leaderboard-duel-rank" class="lb-duel-rank mono">
-              <span class="lb-duel-rank-label">RANG</span>
+              <span id="lb-duel-rank-label" class="lb-duel-rank-label">RANG</span>
               <span id="leaderboard-duel-rank-num" class="lb-duel-rank-num">#--</span>
             </div>
             <div class="lb-duel-info">
@@ -739,9 +701,9 @@
               <div id="lang-options" class="lang-pills">
                 <button class="speed-pill is-active" type="button" data-lang="fr" aria-pressed="true">FR</button>
                 <button class="speed-pill" type="button" data-lang="en" aria-pressed="false">EN</button>
-                <button class="speed-pill" type="button" data-lang="es" aria-pressed="false">ES</button>
-                <button class="speed-pill" type="button" data-lang="pt" aria-pressed="false">PT</button>
-                <button class="speed-pill" type="button" data-lang="de" aria-pressed="false">DE</button>
+                <button class="speed-pill is-coming-soon" type="button" data-lang="es" aria-pressed="false" disabled title="Coming soon" style="opacity:0.32;cursor:not-allowed;filter:grayscale(1);">ES</button>
+                <button class="speed-pill is-coming-soon" type="button" data-lang="pt" aria-pressed="false" disabled title="Coming soon" style="opacity:0.32;cursor:not-allowed;filter:grayscale(1);">PT</button>
+                <button class="speed-pill is-coming-soon" type="button" data-lang="de" aria-pressed="false" disabled title="Coming soon" style="opacity:0.32;cursor:not-allowed;filter:grayscale(1);">DE</button>
               </div>
             </div>
 
@@ -797,7 +759,7 @@
         <div class="arcade-shield tactical-panel duel-panel">
           <div class="tactical-header">
             <div class="tactical-header-left">
-              <span class="tactical-kicker mono">CUBLYNO // RANKED · BO5 (3 MANCHES)</span>
+              <span id="duel-ranked-kicker" class="tactical-kicker mono">CUBLYNO // RANKED · BO5 (3 MANCHES)</span>
               <span id="duel-modal-title" class="tactical-title">RANKED</span>
             </div>
             <div class="duel-header-right">
@@ -824,7 +786,7 @@
 
             <div class="duel-hall-section">
               <div class="duel-hall-head">
-                <span class="settings-label">Salles ouvertes en direct</span>
+                <span id="lbl-duel-open-rooms" class="settings-label">Salles ouvertes en direct</span>
                 <span id="duel-hall-count" class="duel-hall-count mono">0 salle</span>
               </div>
               <div id="duel-hall-list" class="duel-hall-list">
@@ -1028,7 +990,7 @@
             <div class="profile-tabs" role="tablist">
               <button id="btn-profile-tab-stats" class="profile-tab-btn mono is-active" type="button" role="tab" aria-selected="true">STATS</button>
               <button id="btn-profile-tab-friends" class="profile-tab-btn mono" type="button" role="tab" aria-selected="false">
-                <span>AMIS</span>
+                <span id="profile-tab-friends-label">AMIS</span>
                 <span id="profile-friends-count" class="profile-friends-count mono">0</span>
                 <span id="profile-friends-req-dot" class="profile-friends-req-dot hidden"></span>
               </button>
@@ -1042,18 +1004,18 @@
                   <span id="profile-mmr-sub" class="profile-stat-sub mono">SILVER · 0W-0L</span>
                 </div>
                 <div class="profile-stat-box">
-                  <span class="profile-stat-kicker mono">CAMPAGNE</span>
+                  <span id="profile-stat-campaign-kicker" class="profile-stat-kicker mono">CAMPAGNE</span>
                   <span id="profile-cubes-val" class="profile-stat-val mono">0 / 100</span>
                   <span id="profile-crowns-sub" class="profile-stat-sub mono">0 chronos</span>
                 </div>
                 <div class="profile-stat-box profile-stat-box-wide">
-                  <span class="profile-stat-kicker mono">MODE SURVIE · COMBO RUSH</span>
+                  <span id="profile-stat-survival-kicker" class="profile-stat-kicker mono">MODE SURVIE · COMBO RUSH</span>
                   <span id="profile-survival-val" class="profile-stat-val mono">0 PLAQUES</span>
                   <span id="profile-survival-sub" class="profile-stat-sub mono">MEILLEURE VAGUE · 0</span>
                 </div>
               </div>
 
-              <div class="profile-times-header mono">MEILLEURS CHRONOS PAR CUBE</div>
+              <div id="profile-times-header" class="profile-times-header mono">MEILLEURS CHRONOS PAR CUBE</div>
               <div id="profile-times-list" class="profile-times-list"></div>
             </div>
 
