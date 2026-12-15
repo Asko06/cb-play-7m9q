@@ -37,11 +37,11 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-6E3rrc0N.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-DSwqiZn6.js">
-    <link rel="modulepreload" crossorigin href="./assets/render-CBwZXVmS.js">
+    <script type="module" crossorigin src="./assets/index-JjHScm3O.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-Ca6YX4mc.js">
+    <link rel="modulepreload" crossorigin href="./assets/render-ghmYXcbt.js">
     <link rel="modulepreload" crossorigin href="./assets/supabase-D7xc5kSq.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DWIKkagw.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DaMgbkDy.css">
   </head>
   <body>
     <div id="profile-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Choix du pseudo">
@@ -363,6 +363,7 @@
           <button id="btn-victory-share" class="share-btn hidden" type="button">DÉFIER UN AMI</button>
           <button id="btn-next" class="primary-btn victory-cta" type="button">Niveau suivant →</button>
           <button id="btn-replay" class="ghost-btn victory-replay" type="button">Rejouer</button>
+          <button id="btn-victory-home" class="ghost-btn victory-replay" type="button">Accueil</button>
         </div>
       </div>
 
@@ -380,6 +381,7 @@
             SECONDE CHANCE · +10s
           </button>
           <button id="btn-timeout-restart" class="primary-btn victory-cta" type="button">Recommencer ↻</button>
+          <button id="btn-timeout-home" class="ghost-btn victory-replay" type="button">Accueil</button>
         </div>
       </div>
 
@@ -404,7 +406,7 @@
         <div class="arcade-shield gd-shield tactical-panel">
           <div class="tactical-header">
             <div class="tactical-header-left">
-              <span class="tactical-kicker mono">CUBLYNO // SYSTEM</span>
+              <span id="drawer-kicker" class="tactical-kicker mono">CUBLYNO // CAMPAGNE</span>
               <span id="drawer-title" class="tactical-title">SÉLECTION CUBE</span>
             </div>
             <div class="drawer-header-actions">
@@ -661,8 +663,11 @@
             </div>
 
             <div class="settings-section">
-              <span id="lbl-settings-theme" class="settings-label">Thème du cube</span>
-              <div id="theme-options" class="theme-swatches-row">
+              <span id="lbl-settings-theme" class="settings-label">Vitrine Cubes 3D</span>
+              <button id="btn-settings-open-showcase" class="ghost-btn tutorial-cta mono" type="button">
+                OUVRIR LA VITRINE CUBES 3D →
+              </button>
+              <div id="theme-options" class="theme-swatches-row hidden">
                 <button class="theme-dot-btn is-active" type="button" data-theme-id="porcelain-cyan" aria-pressed="true" title="Porcelaine & Cyan">
                   <span class="theme-swatch" style="background: linear-gradient(135deg, #f2f6fc 45%, #0893ec 100%); box-shadow: 0 0 10px #0893ec"></span>
                 </button>
@@ -767,7 +772,7 @@
         <div class="arcade-shield tactical-panel duel-panel">
           <div class="tactical-header">
             <div class="tactical-header-left">
-              <span id="duel-ranked-kicker" class="tactical-kicker mono">CUBLYNO // RANKED · BO5 (3 MANCHES)</span>
+              <span id="duel-ranked-kicker" class="tactical-kicker mono">CUBLYNO // RANKED · BO5 (3 MANCHES GAGNANTES)</span>
               <span id="duel-modal-title" class="tactical-title">RANKED</span>
             </div>
             <div class="duel-header-right">
@@ -784,8 +789,11 @@
           <div id="duel-view-setup" class="duel-view duel-scroll-view">
             <div id="duel-mmr-banner" class="duel-mmr-banner">
               <div class="duel-mmr-left">
-                <span id="duel-mmr-tier" class="duel-mmr-tier mono">SILVER</span>
-                <span id="duel-mmr-value" class="duel-mmr-value mono">1000 MMR</span>
+                <span id="duel-mmr-crest" class="duel-mmr-crest" aria-hidden="true"></span>
+                <div class="duel-mmr-text">
+                  <span id="duel-mmr-tier" class="duel-mmr-tier mono">ARGENT · 1000 MMR</span>
+                  <span id="duel-mmr-value" class="duel-mmr-value mono hidden">1000 MMR</span>
+                </div>
               </div>
               <span id="duel-mmr-wl" class="duel-mmr-wl mono">0W · 0L</span>
             </div>
@@ -802,7 +810,7 @@
               </div>
             </div>
 
-            <div class="settings-section">
+            <div class="settings-section hidden">
               <span id="lbl-duel-diff" class="settings-label">Difficulté (salle privée)</span>
               <div id="duel-diff-options" class="speed-pills">
                 <button id="btn-duel-diff-fast" class="speed-pill" type="button" data-duel-diff="fast" aria-pressed="false">Facile</button>
@@ -830,34 +838,89 @@
             <span id="duel-setup-error" class="settings-feedback is-error hidden"></span>
           </div>
 
-          <div id="duel-view-room" class="duel-view hidden">
-            <div class="duel-code-box">
-              <span id="lbl-duel-room-code" class="duel-code-label mono">LOBBY RANKED · BO5 (3 MANCHES)</span>
-              <span id="duel-room-code" class="duel-code-value mono">----</span>
-              <div class="duel-code-actions">
-                <button id="btn-duel-share-link" class="primary-btn duel-share-btn mono" type="button">PARTAGER LE LIEN</button>
-                <button id="btn-duel-copy" class="ghost-btn duel-copy-btn mono" type="button">COPIER CODE</button>
+          <div id="duel-view-room" class="duel-view duel-vs-view hidden">
+            <div class="duel-vs-topbar">
+              <div class="duel-vs-code-chip">
+                <span id="lbl-duel-room-code" class="duel-vs-kicker mono">RANKED · BO5</span>
+                <span id="duel-room-code" class="duel-vs-code mono">----</span>
+              </div>
+              <div class="duel-vs-top-actions">
+                <button id="btn-duel-share-link" class="duel-vs-mini-btn is-accent mono" type="button">PARTAGER</button>
+                <button id="btn-duel-copy" class="duel-vs-mini-btn mono" type="button">COPIER</button>
               </div>
             </div>
 
-            <div class="duel-lobby-players">
-              <div id="duel-lobby-me" class="duel-lobby-card">
-                <span id="duel-lobby-me-name" class="duel-lobby-name mono">TOI</span>
-                <span id="duel-lobby-me-ready" class="duel-ready-pill mono">EN ATTENTE</span>
+            <div id="duel-vs-arena" class="duel-vs-arena">
+              <div class="duel-vs-bg-split" aria-hidden="true">
+                <div class="duel-vs-bg-left"></div>
+                <div class="duel-vs-bg-right"></div>
               </div>
-              <span class="duel-lobby-vs-tag mono">VS</span>
-              <div id="duel-lobby-opp" class="duel-lobby-card">
-                <span id="duel-lobby-opp-name" class="duel-lobby-name mono">EN ATTENTE…</span>
-                <span id="duel-lobby-opp-ready" class="duel-ready-pill mono">---</span>
+
+              <div class="duel-vs-lightning" aria-hidden="true">
+                <svg class="duel-vs-bolt-svg" viewBox="0 0 80 320" preserveAspectRatio="none" fill="none">
+                  <defs>
+                    <linearGradient id="vsBoltGrad" x1="40" y1="0" x2="40" y2="320" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#00FFFF" />
+                      <stop offset="50%" stop-color="#FFFFFF" />
+                      <stop offset="100%" stop-color="#FF0055" />
+                    </linearGradient>
+                    <filter id="vsBoltGlow" x="-40%" y="-10%" width="180%" height="120%">
+                      <feGaussianBlur stdDeviation="4" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+                  <path class="vs-bolt-core" d="M44 0 L28 66 L50 112 L24 166 L54 208 L30 264 L44 320" stroke="url(#vsBoltGrad)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#vsBoltGlow)" />
+                  <path class="vs-bolt-arc" d="M40 0 L34 62 L46 116 L32 162 L48 212 L35 268 L40 320" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+                </svg>
+                <span class="vs-spark vs-spark-1"></span>
+                <span class="vs-spark vs-spark-2"></span>
+                <span class="vs-spark vs-spark-3"></span>
+                <span class="vs-spark vs-spark-4"></span>
+              </div>
+
+              <div id="duel-vs-center-badge" class="duel-vs-center-badge mono" aria-live="assertive">VS</div>
+
+              <div class="duel-vs-sides">
+                <div id="duel-lobby-me" class="duel-vs-card is-me">
+                  <div id="duel-vs-me-emote" class="duel-vs-emote-bubble hidden" aria-live="polite"></div>
+                  <div id="duel-vs-me-avatar" class="duel-vs-avatar"></div>
+                  <span id="duel-lobby-me-name" class="duel-vs-name mono">TOI</span>
+                  <span id="duel-vs-me-rank" class="duel-vs-rank mono">ARGENT · 1000</span>
+                  <span id="duel-vs-me-streak" class="duel-vs-streak mono hidden"></span>
+                  <span id="duel-lobby-me-ready" class="duel-ready-pill mono">EN ATTENTE</span>
+                </div>
+
+                <div id="duel-lobby-opp" class="duel-vs-card is-opp">
+                  <div id="duel-vs-opp-emote" class="duel-vs-emote-bubble hidden" aria-live="polite"></div>
+                  <div id="duel-vs-opp-avatar" class="duel-vs-avatar"></div>
+                  <span id="duel-lobby-opp-name" class="duel-vs-name mono">EN ATTENTE…</span>
+                  <span id="duel-vs-opp-rank" class="duel-vs-rank mono">---</span>
+                  <span id="duel-vs-opp-streak" class="duel-vs-streak mono hidden"></span>
+                  <span id="duel-lobby-opp-ready" class="duel-ready-pill mono">---</span>
+                </div>
+              </div>
+
+              <div id="duel-vs-canvas-host" class="duel-vs-canvas-host" aria-hidden="true"></div>
+              <div id="duel-vs-opp-holo-q" class="duel-vs-opp-holo-q mono" aria-hidden="true">?</div>
+
+              <div id="duel-vs-emote-bar" class="duel-vs-emote-bar" aria-label="Émotes rapides">
+                <span id="duel-vs-emote-label" class="duel-vs-emote-label mono">ÉMOTES RAPIDES</span>
+                <div id="duel-vs-emote-grid" class="duel-vs-emote-grid"></div>
+                <span id="duel-vs-emote-count" class="duel-vs-emote-count mono hidden">4/4</span>
               </div>
             </div>
 
             <div id="duel-room-vs" class="duel-room-vs mono hidden">TOI vs EN ATTENTE…</div>
             <span id="duel-room-status" class="duel-room-status mono">En attente d'un adversaire dans le lobby…</span>
 
-            <button id="btn-duel-start" class="primary-btn tutorial-cta hidden" type="button">JE SUIS PRÊT ✓</button>
-            <button id="btn-duel-play-bot" class="ghost-btn tutorial-cta hidden" type="button">JOUER VS BOT MAINTENANT</button>
-            <button id="btn-duel-leave" class="ghost-btn duel-leave-btn" type="button">Quitter le lobby</button>
+            <div class="duel-vs-footer-actions">
+              <button id="btn-duel-start" class="primary-btn tutorial-cta hidden" type="button">JE SUIS PRÊT ✓</button>
+              <button id="btn-duel-play-bot" class="duel-vs-bot-btn mono hidden" type="button">LANCER VS BOT</button>
+              <button id="btn-duel-leave" class="ghost-btn duel-leave-btn" type="button">Quitter la salle</button>
+            </div>
           </div>
         </div>
       </div>
@@ -870,6 +933,76 @@
           <span id="duel-result-score" class="duel-result-score mono">SÉRIE BO5 : 1 - 0</span>
           <button id="btn-duel-rematch" class="primary-btn victory-cta" type="button">MANCHE SUIVANTE →</button>
           <button id="btn-duel-exit" class="ghost-btn victory-replay" type="button">Quitter le Ranked</button>
+        </div>
+      </div>
+
+      <div id="showcase-modal" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Hall of Fame Cublyno">
+        <div class="arcade-shield tactical-panel showcase-panel">
+          <div class="tactical-header">
+            <div class="tactical-header-left">
+              <span id="showcase-modal-kicker" class="tactical-kicker mono">CUBLYNO // VITRINE COLLECTION</span>
+              <span id="showcase-modal-title" class="tactical-title">HALL OF FAME</span>
+            </div>
+            <button id="btn-showcase-close" class="tactical-close-btn" type="button" aria-label="Fermer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="showcase-tabs" class="showcase-tabs" role="tablist">
+            <button class="showcase-tab-btn mono is-active" type="button" data-showcase-tab="cubes" aria-selected="true">CUBES</button>
+            <button class="showcase-tab-btn mono" type="button" data-showcase-tab="frames" aria-selected="false">CADRES</button>
+            <button class="showcase-tab-btn mono" type="button" data-showcase-tab="fx" aria-selected="false">EFFETS</button>
+          </div>
+
+          <div id="showcase-panel-cubes" class="showcase-panel-body">
+            <div class="showcase-stage">
+              <div class="showcase-beams" aria-hidden="true">
+                <span class="showcase-beam is-side"></span>
+                <span class="showcase-beam is-center"></span>
+                <span class="showcase-beam is-side"></span>
+              </div>
+              <div id="showcase-3d-host" class="showcase-3d-host"></div>
+              <button id="showcase-prev-zone" class="showcase-nav-zone is-left" type="button" aria-label="Skin précédent">‹</button>
+              <button id="showcase-next-zone" class="showcase-nav-zone is-right" type="button" aria-label="Skin suivant">›</button>
+              <div class="showcase-pedestals" aria-hidden="true">
+                <span class="showcase-pedestal is-side"></span>
+                <span class="showcase-pedestal is-center"></span>
+                <span class="showcase-pedestal is-side"></span>
+              </div>
+            </div>
+
+            <div class="showcase-info-card">
+              <div class="showcase-info-head">
+                <span id="showcase-skin-name" class="showcase-skin-name mono">PORCELAINE & CYAN</span>
+                <span id="showcase-skin-rarity" class="showcase-skin-rarity mono">STANDARD</span>
+              </div>
+              <span id="showcase-skin-hint" class="showcase-skin-hint">Skin de base gratuit</span>
+              <div id="showcase-skin-progress" class="showcase-progress hidden">
+                <div id="showcase-skin-progress-fill" class="showcase-progress-fill"></div>
+              </div>
+              <button id="btn-showcase-equip" class="primary-btn tutorial-cta mono" type="button">ÉQUIPER</button>
+            </div>
+
+            <div id="showcase-skin-strip" class="showcase-skin-strip"></div>
+          </div>
+
+          <div id="showcase-panel-frames" class="showcase-panel-body hidden">
+            <div class="showcase-frame-hero">
+              <div id="showcase-frame-preview-avatar" class="duel-vs-avatar showcase-frame-hero-avatar"></div>
+              <span id="showcase-frame-preview-name" class="showcase-frame-hero-name mono">CADRE STANDARD</span>
+            </div>
+            <div id="showcase-frame-grid" class="showcase-frame-grid"></div>
+          </div>
+
+          <div id="showcase-panel-fx" class="showcase-panel-body hidden">
+            <div class="showcase-fx-coming">
+              <span class="showcase-fx-badge mono">PROCHAINEMENT</span>
+              <p id="showcase-fx-note" class="showcase-fx-note">Traînées néon, explosions de noyau et auras Ranked arrivent prochainement.</p>
+            </div>
+          </div>
         </div>
       </div>
 
