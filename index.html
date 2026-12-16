@@ -37,11 +37,11 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-PqK4uYgZ.js"></script>
+    <script type="module" crossorigin src="./assets/index-DOQ31HP3.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-Ca6YX4mc.js">
     <link rel="modulepreload" crossorigin href="./assets/render-CWn1Wbhu.js">
     <link rel="modulepreload" crossorigin href="./assets/supabase-D7xc5kSq.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DaMgbkDy.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bd8XYd2Q.css">
   </head>
   <body>
     <div id="profile-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Choix du pseudo">
@@ -735,6 +735,14 @@
               </div>
               <span id="settings-username-feedback" class="settings-feedback hidden"></span>
             </div>
+
+            <div class="settings-section settings-danger-section">
+              <span id="lbl-settings-account-zone" class="settings-label">Compte & Données</span>
+              <button id="btn-settings-delete-account" class="settings-danger-btn mono" type="button">
+                SUPPRIMER MON COMPTE
+              </button>
+              <span id="settings-delete-feedback" class="settings-feedback hidden"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -1154,6 +1162,43 @@
                   <span id="profile-survival-val" class="profile-stat-val mono">0 PLAQUES</span>
                   <span id="profile-survival-sub" class="profile-stat-sub mono">MEILLEURE VAGUE · 0</span>
                 </div>
+              </div>
+
+              <div id="profile-sync-card" class="profile-sync-card">
+                <div class="profile-sync-head">
+                  <span id="lbl-profile-sync-title" class="profile-stat-kicker mono">SAUVEGARDE CLOUD & TRANSFERT</span>
+                  <span id="profile-cloud-status" class="profile-cloud-badge mono">LOCAL</span>
+                </div>
+
+                <div id="profile-cloud-logged-out" class="profile-sync-block">
+                  <div class="duel-join-row">
+                    <input id="profile-cloud-email" class="settings-profile-input mono" type="email" placeholder="email@exemple.com" autocomplete="email" aria-label="Email compte cloud" />
+                    <button id="btn-cloud-send-otp" class="settings-toggle-btn is-accent mono" type="button">LIER</button>
+                  </div>
+                  <div id="profile-cloud-otp-row" class="duel-join-row hidden">
+                    <input id="profile-cloud-otp" class="settings-profile-input mono" type="text" inputmode="numeric" maxlength="8" placeholder="CODE 6 CHIFFRES" autocomplete="one-time-code" aria-label="Code email" />
+                    <button id="btn-cloud-verify-otp" class="settings-toggle-btn is-accent mono" type="button">OK</button>
+                  </div>
+                </div>
+
+                <div id="profile-cloud-logged-in" class="profile-sync-block hidden">
+                  <span id="profile-cloud-email-display" class="profile-cloud-email mono"></span>
+                  <div class="profile-sync-btn-row">
+                    <button id="btn-cloud-sync-now" class="duel-vs-mini-btn is-accent mono" type="button">SYNCHRO</button>
+                    <button id="btn-cloud-signout" class="duel-vs-mini-btn mono" type="button">DÉCONNEXION</button>
+                  </div>
+                </div>
+
+                <div class="profile-sync-divider mono" id="lbl-profile-transfer-title">TRANSFERT EXPRESS (WEB ↔ iOS ↔ ANDROID)</div>
+                <div class="profile-sync-btn-row">
+                  <button id="btn-transfer-generate" class="duel-vs-mini-btn is-accent mono" type="button">GÉNÉRER CODE</button>
+                  <span id="profile-transfer-code-out" class="profile-transfer-code mono hidden">CBL-XXXX</span>
+                </div>
+                <div class="duel-join-row">
+                  <input id="profile-transfer-input" class="settings-profile-input mono" type="text" maxlength="10" placeholder="CODE (EX: CBL-8K4M)" autocomplete="off" aria-label="Code de transfert" />
+                  <button id="btn-transfer-redeem" class="settings-toggle-btn is-accent mono" type="button">IMPORTER</button>
+                </div>
+                <span id="profile-sync-feedback" class="settings-feedback hidden"></span>
               </div>
 
               <div id="profile-times-header" class="profile-times-header mono">MEILLEURS CHRONOS PAR CUBE</div>
