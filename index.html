@@ -37,11 +37,11 @@
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-DOQ31HP3.js"></script>
+    <script type="module" crossorigin src="./assets/index-DGIGmgjx.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-Ca6YX4mc.js">
     <link rel="modulepreload" crossorigin href="./assets/render-CWn1Wbhu.js">
     <link rel="modulepreload" crossorigin href="./assets/supabase-D7xc5kSq.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Bd8XYd2Q.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BERkEhKu.css">
   </head>
   <body>
     <div id="profile-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Choix du pseudo">
@@ -1107,7 +1107,13 @@
                 <button id="btn-profile-photo-clear" class="profile-avatar-remove hidden" type="button" aria-label="Retirer la photo" title="Retirer la photo">×</button>
               </div>
               <div class="profile-hero-info">
-                <span id="profile-username" class="profile-username">JOUEUR</span>
+                <button id="btn-profile-username-toggle" class="profile-username-btn" type="button" title="Modifier ton pseudo">
+                  <span id="profile-username" class="profile-username">JOUEUR</span>
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                  </svg>
+                </button>
                 <span id="profile-rank-label" class="profile-rank-label mono">GRADE I · INITIÉ</span>
                 <span id="profile-streak-label" class="profile-streak-label mono">SÉRIE · 0J</span>
                 <button id="btn-profile-social-toggle" class="profile-social-inline mono" type="button" title="Modifier ton @Instagram / @TikTok">
@@ -1118,6 +1124,22 @@
                   </svg>
                 </button>
               </div>
+            </div>
+
+            <div id="profile-username-editor" class="profile-social-editor hidden">
+              <div class="duel-join-row">
+                <input
+                  id="profile-username-input"
+                  class="settings-profile-input mono"
+                  type="text"
+                  maxlength="16"
+                  placeholder="Nouveau pseudo"
+                  autocomplete="off"
+                  aria-label="Modifier ton pseudo"
+                />
+                <button id="btn-profile-username-save" class="settings-toggle-btn is-accent mono" type="button">OK</button>
+              </div>
+              <span id="profile-username-feedback" class="settings-feedback hidden"></span>
             </div>
 
             <div id="profile-social-editor" class="profile-social-editor hidden">
@@ -1351,6 +1373,6 @@
         </div>
       </div>
     </div>
-
+
   </body>
 </html>
