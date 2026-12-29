@@ -7,81 +7,79 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <meta name="theme-color" content="#0B0E18" />
+    <!-- iPhone: Safari offers the app at the top of the page. -->
+    <meta name="apple-itunes-app" content="app-id=6847256109" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=4" />
-    <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png?v=4" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=4" />
-    <meta name="description" content="Cublyno — 3D Speed Puzzle. Démonte le cube, bats les records mondiaux, affronte tes amis en Ranked BO5 et tiens en mode Survie !" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=12" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png?v=12" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=12" />
+    <meta name="description" content="Touche les flèches et fais tout partir avant la fin du chrono. Combos, duels en direct, un cube par jour. Dans le navigateur, sans rien installer." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://cublyno.com/" />
     <meta property="og:site_name" content="Cublyno" />
-    <meta property="og:title" content="CUBLYNO — 3D Speed Puzzle" />
-    <meta property="og:description" content="Démonte le cube 3D, prends le #1 mondial, défie tes amis en Ranked BO5 ou survis aux vagues !" />
-    <meta property="og:image" content="https://cublyno.com/icons/og-share.jpg?v=4" />
+    <meta property="og:title" content="Cublyno : le cube à flèches qui se joue vite" />
+    <meta property="og:description" content="Touche les flèches et fais tout partir avant la fin du chrono. Combos, duels en direct, un cube par jour. Dans le navigateur, sans rien installer." />
+    <meta property="og:image" content="https://cublyno.com/share/fr.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="CUBLYNO — 3D Speed Puzzle" />
-    <meta name="twitter:description" content="Démonte le cube 3D, prends le #1 mondial, défie tes amis en Ranked BO5 ou survis aux vagues !" />
-    <meta name="twitter:image" content="https://cublyno.com/icons/og-share.jpg?v=4" />
-    <title>Cublyno — Cube Puzzle 3D</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="twitter:title" content="Cublyno : le cube à flèches qui se joue vite" />
+    <meta name="twitter:description" content="Touche les flèches et fais tout partir avant la fin du chrono. Combos, duels en direct, un cube par jour. Dans le navigateur, sans rien installer." />
+    <meta name="twitter:image" content="https://cublyno.com/share/fr.jpg" />
+    <title>Cublyno : le cube à flèches qui se joue vite</title>
+    <link rel="preload" href="./assets/outfit-latin-Bc-8i84L.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       html, body { background: #0B0E18; color: #edf2ff; margin: 0; }
       button { background: transparent; color: inherit; border: none; }
     </style>
-    <script type="module" crossorigin src="./assets/index-C-OeLNro.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-Ca6YX4mc.js">
-    <link rel="modulepreload" crossorigin href="./assets/render-CWn1Wbhu.js">
-    <link rel="modulepreload" crossorigin href="./assets/supabase-D7xc5kSq.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-D9MDWUY2.css">
+    <script type="module" crossorigin src="./assets/index-Bcl9ta67.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-Brgij0XT.js">
+    <link rel="modulepreload" crossorigin href="./assets/render-Du7gaQ3w.js">
+    <link rel="modulepreload" crossorigin href="./assets/supabase-CnwcBLl8.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bw7ivjIR.css">
   </head>
   <body>
-    <div id="profile-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Choix du pseudo">
-      <form id="profile-form" class="gate-card profile-card" novalidate>
-        <div class="gate-lock-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-            <circle cx="12" cy="7" r="4" />
-          </svg>
-        </div>
-        <div class="profile-head">
-          <h1 class="gate-title">Choisis ton pseudo</h1>
-          <p class="profile-sub">Pour enregistrer tes meilleurs temps au classement</p>
-        </div>
-        <div class="profile-input-wrap">
-          <input
-            id="profile-username-input"
-            class="profile-input"
-            type="text"
-            maxlength="16"
-            autocomplete="nickname"
-            placeholder="Ex : Doria"
-            aria-label="Ton pseudo"
-          />
-          <input
-            id="profile-gate-social-input"
-            class="profile-input mono"
-            type="text"
-            maxlength="25"
-            autocomplete="off"
-            placeholder="@ton_insta (optionnel)"
-            aria-label="Ton pseudo Instagram ou TikTok (optionnel)"
-          />
-          <p id="profile-error" class="profile-error hidden" role="alert"></p>
-        </div>
-        <button id="btn-profile-submit" class="primary-btn profile-cta" type="submit">Jouer →</button>
-      </form>
-    </div>
-
     <div id="app" class="hidden">
+      <div id="profile-gate" class="access-gate hidden" role="dialog" aria-modal="true" aria-label="Choix du pseudo">
+        <form id="profile-form" class="gate-card profile-card" novalidate>
+          <div class="gate-lock-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </div>
+          <div class="profile-head">
+            <h1 class="gate-title">Choisis ton pseudo</h1>
+            <p class="profile-sub">Pour enregistrer tes meilleurs temps au classement</p>
+          </div>
+          <div class="profile-input-wrap">
+            <input
+              id="profile-username-input"
+              class="profile-input"
+              type="text"
+              maxlength="16"
+              autocomplete="nickname"
+              placeholder="Ex : Doria"
+              aria-label="Ton pseudo"
+            />
+            <input
+              id="profile-gate-social-input"
+              class="profile-input mono"
+              type="text"
+              maxlength="25"
+              autocomplete="off"
+              placeholder="@ton_insta (optionnel)"
+              aria-label="Ton pseudo Instagram ou TikTok (optionnel)"
+            />
+            <p id="profile-error" class="profile-error hidden" role="alert"></p>
+          </div>
+          <button id="btn-profile-submit" class="primary-btn profile-cta" type="submit">Jouer →</button>
+          <p class="profile-rules">En jouant, tu acceptes les règles : rien d’insultant, et pas le nom de quelqu’un d’autre.</p>
+        </form>
+      </div>
+
       <div id="inapp-browser-banner" class="inapp-banner hidden" role="region" aria-label="Navigateur intégré">
         <span id="inapp-banner-text" class="inapp-banner-text"></span>
         <button id="btn-inapp-action" class="inapp-banner-btn mono" type="button">COPIER</button>
@@ -89,7 +87,6 @@
       </div>
       <div id="canvas-host" aria-label="Cube 3D Cublyno"></div>
       <div id="flow-aura" class="flow-aura" data-flow="0" aria-hidden="true"></div>
-      <div id="crown-burst-layer" class="crown-burst-layer" aria-hidden="true"></div>
       <div id="error-vignette" class="error-vignette" aria-hidden="true"></div>
       <div id="fx-feed" class="fx-feed" aria-live="polite"></div>
 
@@ -97,7 +94,7 @@
         <div class="home-top">
           <div class="home-brand">
             <span class="home-logo">CUBLYNO</span>
-            <span class="home-tagline mono">3D SPEED PUZZLE</span>
+            <span id="home-tagline" class="home-tagline">Fais péter le combo !</span>
           </div>
           <div class="home-top-right">
             <button id="btn-home-tutorial" class="home-guide-pill mono" type="button" aria-label="Guide / Tuto" title="Comment jouer">
@@ -117,16 +114,34 @@
           </div>
         </div>
 
+        <div id="home-today" class="home-today">
+          <button id="btn-home-today" class="home-today-row" type="button">
+            <span class="home-today-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" /><path d="M4 7.5l8 4.5 8-4.5M12 12v9" />
+              </svg>
+            </span>
+            <span class="home-today-text"><strong id="home-today-title"></strong><span id="home-today-detail"></span></span>
+            <span id="home-today-action" class="home-today-action"></span>
+          </button>
+          <button id="btn-home-rival" class="home-today-row is-quiet hidden" type="button">
+            <span class="home-today-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20V5M6 11l6-6 6 6" />
+              </svg>
+            </span>
+            <span class="home-today-text"><strong id="home-rival-title"></strong><span id="home-rival-detail"></span></span>
+            <span id="home-rival-action" class="home-today-action"></span>
+          </button>
+        </div>
+
         <div class="home-bottom-cue">
           <div id="home-face-dots" class="home-face-dots" role="tablist" aria-label="Faces du cube">
-            <button class="home-face-dot mono" type="button" data-home-face="modes" aria-selected="false">
-              <span class="home-dot-pip"></span><span id="home-dot-modes-label">MODES</span>
-            </button>
             <button class="home-face-dot mono is-active" type="button" data-home-face="front" aria-selected="true">
               <span class="home-dot-pip"></span><span id="home-dot-home-label">ACCUEIL</span>
             </button>
-            <button class="home-face-dot mono" type="button" data-home-face="system" aria-selected="false">
-              <span class="home-dot-pip"></span><span id="home-dot-system-label">SYSTÈME</span>
+            <button class="home-face-dot mono" type="button" data-home-face="modes" aria-selected="false">
+              <span class="home-dot-pip"></span><span id="home-dot-modes-label">MODES</span>
             </button>
           </div>
           <button id="home-profile-pill" class="home-profile-card mono" type="button" aria-label="Ouvrir mon profil">
@@ -153,10 +168,59 @@
         </div>
       </div>
 
+      <div id="duel-conn-banner" class="duel-conn-banner mono hidden" role="status" aria-live="polite"></div>
+
+      <div id="invite-modal" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Invitation à un duel">
+        <div class="victory-card invite-card">
+          <span class="tactical-kicker mono" id="invite-kicker">INVITATION RANKED</span>
+          <h2 class="victory-title" id="invite-title">UN AMI TE DÉFIE</h2>
+          <p class="victory-sub" id="invite-sub">Joue dans l’app pour garder ton pseudo, ton MMR et tes skins.</p>
+          <span class="duel-result-score mono" id="invite-code">----</span>
+          <a id="btn-invite-open-app" class="primary-btn victory-cta" href="#">OUVRIR L’APP</a>
+          <a id="btn-invite-install" class="ghost-btn victory-replay" href="#" rel="noopener">Installer Cublyno</a>
+          <button id="btn-invite-web" class="ghost-btn victory-replay" type="button">Jouer ici, sans l’app</button>
+        </div>
+      </div>
+
+      <div id="link-modal" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="link-title">
+        <div class="victory-card link-card">
+          <button id="btn-link-close" class="tactical-close-btn link-close" type="button" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+          <span id="link-kicker" class="tactical-kicker"></span>
+          <h2 id="link-title" class="victory-title"></h2>
+          <p id="link-text" class="victory-sub"></p>
+          <div id="link-levels" class="speed-pills">
+            <button class="speed-pill" type="button" data-link-level="fast"></button>
+            <button class="speed-pill" type="button" data-link-level="classic"></button>
+            <button class="speed-pill" type="button" data-link-level="expert"></button>
+          </div>
+          <div id="link-rows" class="link-rows"></div>
+          <button id="btn-link-main" class="primary-btn victory-cta" type="button"></button>
+          <button id="btn-link-second" class="ghost-btn victory-replay" type="button"></button>
+        </div>
+      </div>
+
+      <div id="reminder-modal" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reminder-title">
+        <div class="victory-card">
+          <h2 id="reminder-title" class="victory-title">Te prévenir le soir ?</h2>
+          <p id="reminder-text" class="victory-sub">Si tu n’as pas joué le cube du jour, ton téléphone te le rappelle. Une fois par jour, jamais plus.</p>
+          <button id="btn-reminder-yes" class="primary-btn victory-cta" type="button">OUI, PRÉVIENS-MOI</button>
+          <button id="btn-reminder-no" class="ghost-btn victory-replay" type="button">Non merci</button>
+        </div>
+      </div>
+
+      <div id="duel-opp-cam" class="duel-opp-cam hidden" aria-hidden="true">
+        <div id="duel-opp-cam-view" class="duel-opp-cam-view"></div>
+        <span id="duel-opp-cam-tag" class="duel-opp-cam-tag mono"></span>
+      </div>
+
       <div id="friend-challenge-toast" class="friend-challenge-toast hidden" role="alertdialog" aria-live="assertive">
         <div class="friend-challenge-info">
           <span class="friend-challenge-kicker mono">DÉFI 1v1 EN DIRECT</span>
-          <span id="friend-challenge-text" class="friend-challenge-text">Un ami te défie en BO5 !</span>
+          <span id="friend-challenge-text" class="friend-challenge-text">Un ami te défie en duel !</span>
         </div>
         <div class="friend-challenge-actions">
           <button id="btn-friend-challenge-accept" class="friend-challenge-accept mono" type="button">ACCEPTER</button>
@@ -164,15 +228,16 @@
         </div>
       </div>
 
-      <div id="duel-countdown" class="duel-countdown hidden mono" aria-live="assertive">3</div>
+      <div id="duel-countdown" class="duel-countdown hidden" aria-live="assertive">3</div>
 
       <div id="guided-tuto-banner" class="guided-tuto-banner hidden" role="status" aria-live="polite">
         <div class="guided-tuto-head">
-          <span id="guided-tuto-title" class="guided-tuto-title mono">DÉMO · BUTÉES LASER</span>
+          <span id="guided-tuto-title" class="guided-tuto-title mono"></span>
           <span id="guided-tuto-step" class="guided-tuto-step mono">ÉTAPE 1 / 2</span>
           <button id="btn-guided-skip" class="guided-tuto-skip mono" type="button">Passer</button>
         </div>
         <p id="guided-tuto-prompt" class="guided-tuto-prompt"></p>
+        <button id="btn-guided-next" class="primary-btn guided-tuto-next hidden" type="button"></button>
       </div>
 
       <header class="hud-top">
@@ -270,8 +335,6 @@
         <button id="btn-beat-challenge-close" class="beat-challenge-close" type="button" aria-label="Fermer le défi">×</button>
       </div>
 
-      <div id="combo-pill" class="combo-pill hidden mono" aria-live="off">×3 COMBO</div>
-
       <div id="coc-pointer" class="coc-pointer hidden" aria-hidden="true">
         <div class="coc-ring"></div>
         <div class="coc-hand">
@@ -279,14 +342,13 @@
             <path d="M14 4.5a2.5 2.5 0 0 1 5 0V14h1.5a2.3 2.3 0 0 1 2.3 2.3V17h1.4a2.3 2.3 0 0 1 2.3 2.3v1h.8a2.2 2.2 0 0 1 2.2 2.2v3.3c0 4.8-3.6 8.2-8.5 8.2h-2.8c-3.5 0-6.2-1.8-7.9-4.7l-3.4-5.7a2.3 2.3 0 0 1 3.5-2.9L14 23V4.5z" fill="#ffffff" stroke="#06060b" stroke-width="2.2" stroke-linejoin="round"/>
           </svg>
         </div>
-        <span id="coc-pointer-label" class="coc-pointer-label mono">TOUCHE ICI !</span>
       </div>
 
       <div id="rival-flash" class="rival-flash hidden" role="status" aria-live="polite">
         <div class="rival-flash-top">
           <div class="rival-flash-score-row">
             <span id="rival-flash-time" class="rival-flash-time mono">7.84s</span>
-            <span id="rival-flash-rank" class="rival-flash-rank mono hidden">#1</span>
+            <span id="rival-flash-record" class="rival-flash-record hidden"></span>
           </div>
           <div class="rival-flash-actions">
             <button id="btn-rival-share" class="rival-flash-share" type="button" aria-label="Partager mon temps">
@@ -298,22 +360,38 @@
                 <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
               </svg>
             </button>
-            <button id="btn-rival-replay" class="rival-flash-retry" type="button">Rejouer</button>
+            <button id="btn-rival-replay" class="rival-flash-share" type="button" aria-label="Rejouer">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12a8 8 0 1 0 2.6-5.9" />
+                <path d="M4 4v5h5" />
+              </svg>
+            </button>
           </div>
         </div>
-        <div id="rival-flash-badges" class="rival-flash-badges hidden mono"></div>
-        <div class="rival-flash-gap-row">
-          <span class="rf-dot" aria-hidden="true"></span>
-          <span id="rival-flash-gap" class="rival-flash-gap">Nouveau record mondial</span>
+        <p id="rival-flash-goal" class="rival-flash-goal"></p>
+        <div id="rival-flash-race" class="rival-flash-race" aria-hidden="true">
+          <span id="rival-flash-from"></span>
+          <div class="rival-flash-track"><div id="rival-flash-fill" class="rival-flash-fill"></div></div>
+          <span id="rival-flash-to" class="rival-flash-to"></span>
         </div>
+        <div id="rival-flash-extras" class="rival-flash-extras"></div>
       </div>
 
       <footer class="hud-bottom">
+        <div id="turn-cue" class="turn-cue hidden" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 11l13 13-13 13M25 11l13 13-13 13" />
+          </svg>
+        </div>
         <div id="hint-toast" class="hint-toast hidden" role="status" aria-live="polite">
           Touche une plaque pour libérer le noyau
         </div>
 
         <div id="controls-bar" class="controls-bar">
+          <button id="btn-level-prev" class="level-step-btn hidden" type="button" aria-label="Niveau précédent">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" /></svg>
+          </button>
+
           <button id="btn-undo" class="icon-btn icon-btn-lg hidden" type="button" aria-label="Annuler" disabled>
             <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 14L4 9l5-5" />
@@ -347,6 +425,10 @@
               <rect x="14" y="4" width="4" height="16" rx="1" />
             </svg>
           </button>
+
+          <button id="btn-level-next" class="level-step-btn hidden" type="button" aria-label="Niveau suivant">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" /></svg>
+          </button>
         </div>
       </footer>
 
@@ -377,6 +459,7 @@
           </div>
           <h2 id="timeout-title" class="victory-title">Temps écoulé</h2>
           <p id="timeout-sub" class="victory-sub mono">Il restait 2 plaques</p>
+          <p id="timeout-note" class="timeout-note"></p>
           <button id="btn-survival-revive" class="revive-btn hidden mono" type="button">
             SECONDE CHANCE · +10s
           </button>
@@ -406,8 +489,7 @@
         <div class="arcade-shield gd-shield tactical-panel">
           <div class="tactical-header">
             <div class="tactical-header-left">
-              <span id="drawer-kicker" class="tactical-kicker mono">CUBLYNO // CAMPAGNE</span>
-              <span id="drawer-title" class="tactical-title">SÉLECTION CUBE</span>
+              <span id="drawer-title" class="tactical-title">CAMPAGNE</span>
             </div>
             <div class="drawer-header-actions">
               <button id="btn-gd-grid-toggle" class="tactical-close-btn drawer-grid-icon-btn" type="button" aria-pressed="false" aria-label="Carte des 100 niveaux" title="Carte des 100 niveaux">
@@ -428,14 +510,6 @@
             </div>
           </div>
 
-          <button id="btn-drawer-continue" class="drawer-continue-btn" type="button">
-            <span class="drawer-continue-left">
-              <span id="drawer-continue-kicker" class="drawer-continue-kicker">REPRENDRE LA CAMPAGNE</span>
-              <span id="drawer-continue-label" class="drawer-continue-title">Niveau 01 · Premier Glissement</span>
-            </span>
-            <span id="drawer-continue-cta" class="drawer-continue-cta">JOUER →</span>
-          </button>
-
           <div id="prestige-switcher" class="prestige-switcher" role="tablist" aria-label="Sélecteur de Prestige"></div>
 
           <div class="gd-top-bar">
@@ -447,6 +521,7 @@
               <div class="gd-progress-track">
                 <div id="drawer-progress-fill" class="gd-progress-fill"></div>
               </div>
+              <span id="prestige-next" class="prestige-next"></span>
             </div>
             <div class="gd-top-tools hidden">
               <button id="btn-gd-hunt" class="gd-tool-btn is-hunt hidden" type="button">CONQUÊTE</button>
@@ -516,7 +591,6 @@
         <div class="arcade-shield lb-shield tactical-panel">
           <div class="tactical-header">
             <div class="tactical-header-left">
-              <span class="tactical-kicker mono">CUBLYNO // RANKING</span>
               <span id="lb-title" class="tactical-title">CLASSEMENT</span>
             </div>
             <div class="drawer-header-actions">
@@ -595,7 +669,10 @@
             <button id="btn-advance-prestige" class="primary-btn prestige-advance-btn hidden mono" type="button">PASSER PRESTIGE</button>
           </div>
 
+          <button id="btn-lb-month" class="lb-month-btn hidden" type="button"></button>
+
           <div id="leaderboard-list" class="arcade-lb-list"></div>
+          <div id="lb-jump" class="lb-jump hidden"><button id="btn-lb-jump" class="ghost-btn" type="button">Ma place</button></div>
           <div id="leaderboard-self-summary" class="lb-self-summary mono hidden"></div>
         </div>
       </div>
@@ -613,10 +690,13 @@
           </div>
           <div class="share-preview-wrap">
             <img id="share-preview-img" class="share-preview-img" alt="Carte de record Cublyno" />
+            <canvas id="share-preview-film" class="share-preview-film hidden" width="360" height="640"></canvas>
+            <video id="share-preview-video" class="share-preview-film hidden" playsinline muted loop></video>
           </div>
           <button id="btn-share-native" class="primary-btn share-primary-btn" type="button">
             Partager (Insta · Snap · Mobile)
           </button>
+          <button id="btn-share-video" class="ghost-btn share-video-btn hidden" type="button"></button>
           <div class="share-social-grid">
             <button id="btn-share-x" class="social-pill-btn" type="button">X / Twitter</button>
             <button id="btn-share-fb" class="social-pill-btn" type="button">Facebook</button>
@@ -631,7 +711,6 @@
         <div class="arcade-shield tactical-panel settings-tactical">
           <div class="tactical-header">
             <div class="tactical-header-left">
-              <span class="tactical-kicker mono">CUBLYNO // CONFIG</span>
               <span id="settings-title" class="tactical-title">PARAMÈTRES</span>
             </div>
             <button id="btn-settings-close" class="tactical-close-btn" type="button" aria-label="Fermer">
@@ -642,106 +721,162 @@
             </button>
           </div>
 
+          <div id="settings-tabs" class="lb-tabs arcade-tabs settings-tabs" role="tablist" aria-labelledby="settings-title">
+            <button id="settings-tab-sound" class="lb-tab arcade-tab-btn is-active" type="button" role="tab" data-settings-tab="sound" aria-controls="settings-pane-sound" aria-selected="true">Son</button>
+            <button id="settings-tab-game" class="lb-tab arcade-tab-btn" type="button" role="tab" data-settings-tab="game" aria-controls="settings-pane-game" aria-selected="false">Jeu</button>
+            <button id="settings-tab-image" class="lb-tab arcade-tab-btn" type="button" role="tab" data-settings-tab="image" aria-controls="settings-pane-image" aria-selected="false">Image</button>
+            <button id="settings-tab-account" class="lb-tab arcade-tab-btn" type="button" role="tab" data-settings-tab="account" aria-controls="settings-pane-account" aria-selected="false">Compte</button>
+          </div>
+
           <div class="settings-scroll">
-            <div class="settings-quick-grid">
-              <div class="settings-quick-tile">
-                <span id="lbl-settings-sound" class="settings-quick-label">Son</span>
-                <button id="btn-settings-sound" class="settings-toggle-btn mono" type="button" aria-pressed="false">Activés</button>
+            <div id="settings-pane-sound" class="settings-pane" role="tabpanel" aria-labelledby="settings-tab-sound">
+              <div class="settings-section settings-sound">
+                <div class="settings-row">
+                  <span id="lbl-settings-audio" class="settings-label">Son</span>
+                  <button id="btn-settings-sound" class="settings-toggle-btn mono" type="button" aria-pressed="false">Activés</button>
+                </div>
+                <label class="volume-row">
+                  <span id="lbl-settings-music" class="volume-label">Musique</span>
+                  <input id="range-music" class="volume-range" type="range" min="0" max="100" step="5" />
+                  <output id="out-music" class="volume-value mono">80</output>
+                </label>
+                <div id="music-styles" class="music-styles" role="group" aria-labelledby="lbl-settings-music">
+                  <button class="music-style-btn" type="button" data-music-style="calm" aria-pressed="false"></button>
+                  <button class="music-style-btn" type="button" data-music-style="rise" aria-pressed="true"></button>
+                  <button class="music-style-btn" type="button" data-music-style="classic" aria-pressed="false"></button>
+                </div>
+                <p id="music-style-note" class="music-style-note" aria-live="polite"></p>
+                <label class="volume-row">
+                  <span id="lbl-settings-sound" class="volume-label">Bruitages</span>
+                  <input id="range-effects" class="volume-range" type="range" min="0" max="100" step="5" />
+                  <output id="out-effects" class="volume-value mono">80</output>
+                </label>
+                <div id="row-settings-silent" class="settings-row hidden">
+                  <span id="lbl-settings-silent" class="volume-label">Son même en silencieux</span>
+                  <button id="btn-settings-silent" class="settings-toggle-btn mono" type="button" aria-pressed="false">Désactivé</button>
+                </div>
+                <button id="btn-sound-check" class="sound-check-btn" type="button"></button>
+                <p id="sound-check-note" class="music-style-note" aria-live="polite"></p>
               </div>
-              <div class="settings-quick-tile">
-                <span id="lbl-settings-music" class="settings-quick-label">Musique</span>
-                <button id="btn-settings-music" class="settings-toggle-btn mono" type="button" aria-pressed="true">Activée</button>
-              </div>
-              <div class="settings-quick-tile">
-                <span id="lbl-settings-haptics" class="settings-quick-label">Vibrations</span>
-                <button id="btn-settings-haptics" class="settings-toggle-btn mono" type="button" aria-pressed="true">Activées</button>
-              </div>
-              <div class="settings-quick-tile">
-                <span id="lbl-settings-fx" class="settings-quick-label">Effets</span>
-                <button id="btn-settings-fx" class="settings-toggle-btn mono" type="button" aria-pressed="false">Complets</button>
+              <div class="settings-quick-grid">
+                <div class="settings-quick-tile">
+                  <span id="lbl-settings-haptics" class="settings-quick-label">Vibrations</span>
+                  <button id="btn-settings-haptics" class="settings-toggle-btn mono" type="button" aria-pressed="true">Activées</button>
+                </div>
               </div>
             </div>
-
-            <div class="settings-section">
-              <span id="lbl-settings-theme" class="settings-label">Vitrine Cubes 3D</span>
-              <button id="btn-settings-open-showcase" class="ghost-btn tutorial-cta mono" type="button">
-                OUVRIR LA VITRINE CUBES 3D →
-              </button>
-              <div id="theme-options" class="theme-swatches-row hidden">
-                <button class="theme-dot-btn is-active" type="button" data-theme-id="porcelain-cyan" aria-pressed="true" title="Porcelaine & Cyan">
-                  <span class="theme-swatch" style="background: linear-gradient(135deg, #f2f6fc 45%, #0893ec 100%); box-shadow: 0 0 10px #0893ec"></span>
+            <div id="settings-pane-game" class="settings-pane is-off" role="tabpanel" aria-labelledby="settings-tab-game">
+              <div class="settings-section">
+                <span id="lbl-settings-rot" class="settings-label">Rotation au pouce</span>
+                <div id="rotation-speed-options" class="speed-pills">
+                  <button id="btn-rot-soft" class="speed-pill" type="button" data-rot-speed="soft" aria-pressed="false">Douce</button>
+                  <button id="btn-rot-normal" class="speed-pill is-active" type="button" data-rot-speed="normal" aria-pressed="true">Normale</button>
+                  <button id="btn-rot-fast" class="speed-pill" type="button" data-rot-speed="fast" aria-pressed="false">Rapide</button>
+                </div>
+              </div>
+              <div class="settings-quick-grid">
+                <div class="settings-quick-tile">
+                  <span id="lbl-settings-ghost" class="settings-quick-label">Ton fantôme en campagne</span>
+                  <button id="btn-settings-ghost" class="settings-toggle-btn" type="button" aria-pressed="true"></button>
+                </div>
+                <div id="tile-settings-reminder" class="settings-quick-tile hidden">
+                  <span id="lbl-settings-reminder" class="settings-quick-label">Rappel du soir</span>
+                  <button id="btn-settings-reminder" class="settings-toggle-btn" type="button" aria-pressed="false"></button>
+                </div>
+              </div>
+              <div class="settings-section">
+                <span class="settings-label">Langue / Language</span>
+                <div id="lang-options" class="lang-pills">
+                  <button class="speed-pill is-active" type="button" data-lang="fr" aria-pressed="true">FR</button>
+                  <button class="speed-pill" type="button" data-lang="en" aria-pressed="false">EN</button>
+                  <button class="speed-pill" type="button" data-lang="es" aria-pressed="false">ES</button>
+                  <button class="speed-pill" type="button" data-lang="pt" aria-pressed="false">PT</button>
+                  <button class="speed-pill" type="button" data-lang="de" aria-pressed="false">DE</button>
+                </div>
+              </div>
+            </div>
+            <div id="settings-pane-image" class="settings-pane is-off" role="tabpanel" aria-labelledby="settings-tab-image">
+              <div class="settings-quick-grid">
+                <div class="settings-quick-tile">
+                  <span id="lbl-settings-fx" class="settings-quick-label">Effets</span>
+                  <button id="btn-settings-fx" class="settings-toggle-btn mono" type="button" aria-pressed="false">Complets</button>
+                </div>
+                <div class="settings-quick-tile">
+                  <span id="lbl-settings-skin-fx" class="settings-quick-label">Effets du skin</span>
+                  <button id="btn-settings-skin-fx" class="settings-toggle-btn mono" type="button" aria-pressed="true">Activés</button>
+                </div>
+                <div class="settings-quick-tile">
+                  <span id="lbl-settings-walls" class="settings-quick-label">Murs bien visibles</span>
+                  <button id="btn-settings-walls" class="settings-toggle-btn is-muted mono" type="button" aria-pressed="false">Désactivé</button>
+                </div>
+              </div>
+              <div class="settings-section">
+                <span id="lbl-settings-theme" class="settings-label">Vitrine</span>
+                <button id="btn-settings-open-showcase" class="ghost-btn tutorial-cta mono" type="button">
+                  OUVRIR LA VITRINE →
                 </button>
-                <button class="theme-dot-btn" type="button" data-theme-id="porcelain-gold" aria-pressed="false" title="Porcelaine & Rose">
-                  <span class="theme-swatch" style="background: linear-gradient(135deg, #ff5ce1 55%, #00b4ff 100%); box-shadow: 0 0 10px #ff5ce1"></span>
+                <div id="theme-options" class="theme-swatches-row hidden">
+                  <button class="theme-dot-btn is-active" type="button" data-theme-id="porcelain-cyan" aria-pressed="true" title="Porcelaine & Cyan">
+                    <span class="theme-swatch" style="background: linear-gradient(135deg, #f2f6fc 45%, #0893ec 100%); box-shadow: 0 0 10px #0893ec"></span>
+                  </button>
+                  <button class="theme-dot-btn" type="button" data-theme-id="porcelain-gold" aria-pressed="false" title="Porcelaine & Rose">
+                    <span class="theme-swatch" style="background: linear-gradient(135deg, #ff5ce1 55%, #00b4ff 100%); box-shadow: 0 0 10px #ff5ce1"></span>
+                  </button>
+                  <button class="theme-dot-btn" type="button" data-theme-id="jade-cyber" aria-pressed="false" title="Porcelaine & Jade">
+                    <span class="theme-swatch" style="background: linear-gradient(135deg, #f2f6fc 45%, #0faf78 100%); box-shadow: 0 0 10px #0faf78"></span>
+                  </button>
+                  <button class="theme-dot-btn" type="button" data-theme-id="carbon-magma" aria-pressed="false" title="Porcelaine & Rubis">
+                    <span class="theme-swatch" style="background: linear-gradient(135deg, #f2f6fc 45%, #e0182c 100%); box-shadow: 0 0 10px #ff2a3c"></span>
+                  </button>
+                  <button id="btn-theme-ultimate" class="theme-dot-btn theme-dot-ultimate is-locked" type="button" data-theme-id="royal-gold" aria-pressed="false" title="Obsidienne Pure · Pack Fondateur 4,99 €">
+                    <span class="theme-swatch" style="background: linear-gradient(135deg, #0d1017 48%, #ffffff 100%); box-shadow: 0 0 12px rgba(255,255,255,0.65)"></span>
+                    <span id="theme-ultimate-lock" class="theme-lock-badge" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="11" width="16" height="9" rx="2" />
+                        <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <div class="settings-section">
+                <span id="lbl-settings-fps" class="settings-label">Performance (FPS)</span>
+                <div id="fps-cap-options" class="speed-pills">
+                  <button id="btn-fps-30" class="speed-pill" type="button" data-fps-cap="30" aria-pressed="false">30 FPS · Éco</button>
+                  <button id="btn-fps-60" class="speed-pill is-active" type="button" data-fps-cap="60" aria-pressed="true">60 FPS · Fluide</button>
+                </div>
+              </div>
+            </div>
+            <div id="settings-pane-account" class="settings-pane is-off" role="tabpanel" aria-labelledby="settings-tab-account">
+              <div class="settings-section">
+                <span id="lbl-settings-profile" class="settings-label">Pseudo</span>
+                <div class="settings-profile-row">
+                  <input
+                    id="settings-username-input"
+                    class="settings-profile-input"
+                    type="text"
+                    maxlength="16"
+                    placeholder="Pseudo"
+                    aria-label="Modifier ton pseudo"
+                  />
+                  <button id="btn-settings-save-username" class="settings-toggle-btn is-accent" type="button">OK</button>
+                </div>
+                <span id="settings-username-feedback" class="settings-feedback hidden"></span>
+              </div>
+              <div class="settings-section">
+                <span id="lbl-settings-community" class="settings-label">Partager &amp; Noter</span>
+                <button id="btn-settings-share" class="ghost-btn tutorial-cta mono" type="button">Partager Cublyno</button>
+                <button id="btn-settings-rate" class="ghost-btn tutorial-cta mono" type="button">Noter sur le store</button>
+                <button id="btn-settings-game-center" class="ghost-btn tutorial-cta mono hidden" type="button">Game Center</button>
+                <span id="settings-share-feedback" class="settings-feedback hidden"></span>
+              </div>
+              <div class="settings-section settings-danger-section">
+                <span id="lbl-settings-account-zone" class="settings-label">Compte & Données</span>
+                <button id="btn-settings-delete-account" class="settings-danger-btn mono" type="button">
+                  SUPPRIMER MON COMPTE
                 </button>
-                <button class="theme-dot-btn" type="button" data-theme-id="jade-cyber" aria-pressed="false" title="Porcelaine & Jade">
-                  <span class="theme-swatch" style="background: linear-gradient(135deg, #f2f6fc 45%, #0faf78 100%); box-shadow: 0 0 10px #0faf78"></span>
-                </button>
-                <button class="theme-dot-btn" type="button" data-theme-id="carbon-magma" aria-pressed="false" title="Porcelaine & Magma">
-                  <span class="theme-swatch" style="background: linear-gradient(135deg, #f2f6fc 45%, #e0182c 100%); box-shadow: 0 0 10px #ff2a3c"></span>
-                </button>
-                <button id="btn-theme-ultimate" class="theme-dot-btn theme-dot-ultimate is-locked" type="button" data-theme-id="royal-gold" aria-pressed="false" title="Obsidienne Pure · Pack Fondateur 4,99 €">
-                  <span class="theme-swatch" style="background: linear-gradient(135deg, #0d1017 48%, #ffffff 100%); box-shadow: 0 0 12px rgba(255,255,255,0.65)"></span>
-                  <span id="theme-ultimate-lock" class="theme-lock-badge" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="4" y="11" width="16" height="9" rx="2" />
-                      <path d="M8 11V7.5a4 4 0 0 1 8 0V11" />
-                    </svg>
-                  </span>
-                </button>
+                <span id="settings-delete-feedback" class="settings-feedback hidden"></span>
               </div>
-            </div>
-
-            <div class="settings-section">
-              <span id="lbl-settings-rot" class="settings-label">Rotation au pouce</span>
-              <div id="rotation-speed-options" class="speed-pills">
-                <button id="btn-rot-soft" class="speed-pill" type="button" data-rot-speed="soft" aria-pressed="false">Douce</button>
-                <button id="btn-rot-normal" class="speed-pill is-active" type="button" data-rot-speed="normal" aria-pressed="true">Normale</button>
-                <button id="btn-rot-fast" class="speed-pill" type="button" data-rot-speed="fast" aria-pressed="false">Rapide</button>
-              </div>
-            </div>
-
-            <div class="settings-section">
-              <span id="lbl-settings-fps" class="settings-label">Performance (FPS)</span>
-              <div id="fps-cap-options" class="speed-pills">
-                <button id="btn-fps-30" class="speed-pill" type="button" data-fps-cap="30" aria-pressed="false">30 FPS · Éco</button>
-                <button id="btn-fps-60" class="speed-pill is-active" type="button" data-fps-cap="60" aria-pressed="true">60 FPS · Fluide</button>
-              </div>
-            </div>
-
-            <div class="settings-section">
-              <span class="settings-label">Langue / Language</span>
-              <div id="lang-options" class="lang-pills">
-                <button class="speed-pill is-active" type="button" data-lang="fr" aria-pressed="true">FR</button>
-                <button class="speed-pill" type="button" data-lang="en" aria-pressed="false">EN</button>
-                <button class="speed-pill is-coming-soon" type="button" data-lang="es" aria-pressed="false" disabled title="Coming soon" style="opacity:0.32;cursor:not-allowed;filter:grayscale(1);">ES</button>
-                <button class="speed-pill is-coming-soon" type="button" data-lang="pt" aria-pressed="false" disabled title="Coming soon" style="opacity:0.32;cursor:not-allowed;filter:grayscale(1);">PT</button>
-                <button class="speed-pill is-coming-soon" type="button" data-lang="de" aria-pressed="false" disabled title="Coming soon" style="opacity:0.32;cursor:not-allowed;filter:grayscale(1);">DE</button>
-              </div>
-            </div>
-
-            <div class="settings-section">
-              <span id="lbl-settings-profile" class="settings-label">Pseudo</span>
-              <div class="settings-profile-row">
-                <input
-                  id="settings-username-input"
-                  class="settings-profile-input"
-                  type="text"
-                  maxlength="16"
-                  placeholder="Pseudo"
-                  aria-label="Modifier ton pseudo"
-                />
-                <button id="btn-settings-save-username" class="settings-toggle-btn is-accent" type="button">OK</button>
-              </div>
-              <span id="settings-username-feedback" class="settings-feedback hidden"></span>
-            </div>
-
-            <div class="settings-section settings-danger-section">
-              <span id="lbl-settings-account-zone" class="settings-label">Compte & Données</span>
-              <button id="btn-settings-delete-account" class="settings-danger-btn mono" type="button">
-                SUPPRIMER MON COMPTE
-              </button>
-              <span id="settings-delete-feedback" class="settings-feedback hidden"></span>
             </div>
           </div>
         </div>
@@ -765,26 +900,34 @@
           <div id="tutorial-visual" class="tutorial-visual"></div>
           <p id="tutorial-body" class="tutorial-body"></p>
 
-          <div id="tutorial-nav" class="tutorial-nav hidden">
-            <button id="btn-tutorial-prev" class="lb-lvl-step" type="button" aria-label="Fiche précédente">‹</button>
-            <span id="tutorial-page" class="tutorial-page mono">1 / 7</span>
-            <button id="btn-tutorial-next" class="lb-lvl-step" type="button" aria-label="Fiche suivante">›</button>
-          </div>
+          <div id="guide-list" class="guide-list hidden"></div>
 
-          <button id="btn-tutorial-try3d" class="ghost-btn tutorial-try3d-btn hidden mono" type="button">ESSAYER EN 3D SUR LE CUBE</button>
           <button id="btn-tutorial-ok" class="primary-btn tutorial-cta" type="button">COMPRIS</button>
         </div>
       </div>
 
-      <div id="duel-modal" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Mode Ranked BO5">
+      <div id="challenges-modal" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="challenges-title">
+        <div class="arcade-shield tactical-panel challenges-panel">
+          <div class="tactical-header">
+            <div class="tactical-header-left"><span id="challenges-title" class="tactical-title">DÉFIS</span></div>
+            <button id="btn-challenges-close" class="tactical-close-btn" type="button" aria-label="Fermer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+          <div id="challenges-scroll" class="challenges-scroll"></div>
+        </div>
+      </div>
+
+      <div id="duel-modal" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Mode Ranked">
         <div class="arcade-shield tactical-panel duel-panel">
           <div class="tactical-header">
             <div class="tactical-header-left">
-              <span id="duel-ranked-kicker" class="tactical-kicker mono">CUBLYNO // RANKED · BO5 (3 MANCHES GAGNANTES)</span>
               <span id="duel-modal-title" class="tactical-title">RANKED</span>
             </div>
             <div class="duel-header-right">
-              <span id="duel-online-pill" class="duel-online-pill mono">● 1 en ligne</span>
+              <span id="duel-online-pill" class="duel-online-pill mono hidden">● 1 en ligne</span>
               <button id="btn-duel-close" class="tactical-close-btn" type="button" aria-label="Fermer">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
                   <line x1="18" y1="6" x2="6" y2="18" />
@@ -795,26 +938,36 @@
           </div>
 
           <div id="duel-view-setup" class="duel-view duel-scroll-view">
-            <div id="duel-mmr-banner" class="duel-mmr-banner">
-              <div class="duel-mmr-left">
+            <div class="lobby-hero">
+              <div id="lobby-cube" class="lobby-cube" aria-hidden="true"></div>
+              <div class="lobby-rank">
                 <span id="duel-mmr-crest" class="duel-mmr-crest" aria-hidden="true"></span>
-                <div class="duel-mmr-text">
-                  <span id="duel-mmr-tier" class="duel-mmr-tier mono">ARGENT · 1000 MMR</span>
-                  <span id="duel-mmr-value" class="duel-mmr-value mono hidden">1000 MMR</span>
+                <div class="lobby-rank-text">
+                  <strong id="lobby-tier"></strong>
+                  <span id="lobby-record"></span>
                 </div>
               </div>
-              <span id="duel-mmr-wl" class="duel-mmr-wl mono">0W · 0L</span>
+              <div id="lobby-track" class="lobby-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i id="lobby-fill"></i></div>
+              <span id="lobby-missing" class="lobby-missing"></span>
             </div>
 
-            <button id="btn-duel-quick" class="primary-btn tutorial-cta" type="button">TROUVER UN ADVERSAIRE (BO5)</button>
+            <button id="btn-duel-quick" class="primary-btn tutorial-cta" type="button">TROUVER UN ADVERSAIRE</button>
+            <p id="duel-quick-note" class="duel-quick-note">Personne en ligne ? Un fantôme prend la place en quelques secondes.</p>
 
-            <div class="duel-hall-section">
+            <div id="lobby-meeting" class="lobby-meeting">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.4 2" />
+              </svg>
+              <span class="lobby-meeting-text"><strong id="lobby-meeting-title"></strong><span id="lobby-meeting-detail"></span></span>
+              <span id="lobby-meeting-wait" class="lobby-meeting-wait"></span>
+            </div>
+
+            <div id="duel-hall" class="duel-hall-section hidden">
               <div class="duel-hall-head">
                 <span id="lbl-duel-open-rooms" class="settings-label">Salles ouvertes en direct</span>
                 <span id="duel-hall-count" class="duel-hall-count mono">0 salle</span>
               </div>
               <div id="duel-hall-list" class="duel-hall-list">
-                <div class="duel-hall-empty mono">Aucune salle ouverte — lance une recherche !</div>
               </div>
             </div>
 
@@ -827,9 +980,30 @@
               </div>
             </div>
 
-            <div id="lbl-duel-or" class="duel-divider mono">DÉFIER UN AMI (SALLE PRIVÉE)</div>
+            <div id="lobby-last" class="lobby-last hidden">
+              <span id="lobby-last-title" class="settings-label"></span>
+              <div id="lobby-last-list" class="lobby-last-list"></div>
+            </div>
 
-            <button id="btn-duel-create" class="ghost-btn tutorial-cta" type="button">CRÉER UNE SALLE PRIVÉE</button>
+            <div class="lobby-friend">
+              <span id="lbl-duel-or" class="settings-label">Défier un ami</span>
+              <div class="lobby-friend-choices">
+                <button id="btn-duel-create" class="lobby-choice" type="button">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M13 2 5 13.5h6L10 22l8-11.5h-6z" />
+                  </svg>
+                  <strong id="lobby-live-title">En direct</strong>
+                  <span id="lobby-live-text">Vous jouez en même temps</span>
+                </button>
+                <button id="btn-lobby-link" class="lobby-choice" type="button">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9.5 14.5l5-5" /><path d="M11 6.6l1.6-1.6a4.5 4.5 0 0 1 6.4 6.4L17.4 13" /><path d="M13 17.4L11.4 19A4.5 4.5 0 0 1 5 12.6L6.6 11" />
+                  </svg>
+                  <strong id="lobby-link-title">À distance</strong>
+                  <span id="lobby-link-text">Il joue quand il veut contre ton fantôme</span>
+                </button>
+              </div>
+            </div>
 
             <div class="duel-join-row">
               <input
@@ -837,119 +1011,108 @@
                 class="settings-profile-input duel-code-input mono"
                 type="text"
                 maxlength="6"
-                placeholder="CODE (EX: K7M4)"
+                placeholder="CODE OU LIEN"
                 autocomplete="off"
-                aria-label="Code de la salle ranked"
+                aria-label="Code de la salle, ou lien d’un ami"
               />
               <button id="btn-duel-join" class="settings-toggle-btn is-accent mono" type="button">GO</button>
             </div>
             <span id="duel-setup-error" class="settings-feedback is-error hidden"></span>
           </div>
 
-          <div id="duel-view-room" class="duel-view duel-vs-view hidden">
-            <div class="duel-vs-topbar">
-              <div class="duel-vs-code-chip">
-                <span id="lbl-duel-room-code" class="duel-vs-kicker mono">RANKED · BO5</span>
-                <span id="duel-room-code" class="duel-vs-code mono">----</span>
+        </div>
+
+        <div id="duel-view-room" class="versus hidden">
+          <div class="versus-half is-me" aria-hidden="true"><i class="versus-wall"></i></div>
+          <div class="versus-half is-opp" aria-hidden="true"><i class="versus-wall"></i></div>
+          <svg class="versus-bolt" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+          <header class="versus-top">
+            <button id="btn-duel-leave" class="versus-icon-btn" type="button" aria-label="Quitter la salle">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 5 8 12 15 19" />
+              </svg>
+            </button>
+            <div class="versus-room">
+              <span id="lbl-duel-room-code" class="versus-room-label">Salle</span>
+              <button id="btn-duel-copy" class="versus-room-code" type="button" aria-label="Copier le code de la salle"><span id="duel-room-code">----</span></button>
+            </div>
+            <button id="btn-duel-share-link" class="versus-share" type="button">Inviter</button>
+          </header>
+
+          <div id="duel-vs-arena" class="versus-arena">
+            <div id="duel-vs-me-frame" class="versus-frame is-me" aria-hidden="true"></div>
+            <div id="duel-vs-opp-frame" class="versus-frame is-opp" aria-hidden="true"></div>
+            <div id="duel-lobby-me" class="versus-player is-me">
+              <div class="versus-avatar-wrap">
+                <div id="duel-vs-me-avatar" class="duel-vs-avatar"></div>
+                <div id="duel-vs-me-emote" class="versus-emote-bubble hidden" aria-live="polite"></div>
               </div>
-              <div class="duel-vs-top-actions">
-                <button id="btn-duel-share-link" class="duel-vs-mini-btn is-accent mono" type="button">PARTAGER</button>
-                <button id="btn-duel-copy" class="duel-vs-mini-btn mono" type="button">COPIER</button>
+              <span id="duel-lobby-me-name" class="versus-name">TOI</span>
+              <span id="duel-vs-me-rank" class="versus-rank"></span>
+              <span id="duel-vs-me-streak" class="versus-streak hidden"></span>
+              <span id="duel-lobby-me-ready" class="versus-ready"></span>
+            </div>
+            <div id="duel-lobby-opp" class="versus-player is-opp">
+              <div class="versus-avatar-wrap">
+                <div id="duel-vs-opp-avatar" class="duel-vs-avatar"></div>
+                <div id="duel-vs-opp-emote" class="versus-emote-bubble hidden" aria-live="polite"></div>
               </div>
+              <span id="duel-lobby-opp-name" class="versus-name">EN ATTENTE…</span>
+              <span id="duel-vs-opp-rank" class="versus-rank"></span>
+              <span id="duel-vs-opp-streak" class="versus-streak hidden"></span>
+              <span id="duel-lobby-opp-ready" class="versus-ready"></span>
             </div>
 
-            <div id="duel-vs-arena" class="duel-vs-arena">
-              <div class="duel-vs-bg-split" aria-hidden="true">
-                <div class="duel-vs-bg-left"></div>
-                <div class="duel-vs-bg-right"></div>
+            <div class="versus-cubes">
+              <div id="duel-vs-canvas-host" class="versus-canvas" aria-hidden="true"></div>
+              <div id="duel-vs-center-badge" class="versus-badge" aria-live="assertive">VS</div>
+              <div id="duel-vs-outcome" class="versus-outcome hidden" role="status" aria-live="assertive">
+                <span id="duel-vs-outcome-title" class="versus-outcome-title"></span>
+                <span id="duel-vs-outcome-score" class="versus-outcome-score"></span>
+                <span id="duel-vs-outcome-mmr" class="versus-outcome-mmr"></span>
               </div>
-
-              <div class="duel-vs-lightning" aria-hidden="true">
-                <svg class="duel-vs-bolt-svg" viewBox="0 0 80 320" preserveAspectRatio="none" fill="none">
-                  <defs>
-                    <linearGradient id="vsBoltGrad" x1="40" y1="0" x2="40" y2="320" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#00FFFF" />
-                      <stop offset="50%" stop-color="#FFFFFF" />
-                      <stop offset="100%" stop-color="#FF0055" />
-                    </linearGradient>
-                    <filter id="vsBoltGlow" x="-40%" y="-10%" width="180%" height="120%">
-                      <feGaussianBlur stdDeviation="4" result="blur" />
-                      <feMerge>
-                        <feMergeNode in="blur" />
-                        <feMergeNode in="SourceGraphic" />
-                      </feMerge>
-                    </filter>
-                  </defs>
-                  <path class="vs-bolt-core" d="M44 0 L28 66 L50 112 L24 166 L54 208 L30 264 L44 320" stroke="url(#vsBoltGrad)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#vsBoltGlow)" />
-                  <path class="vs-bolt-arc" d="M40 0 L34 62 L46 116 L32 162 L48 212 L35 268 L40 320" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
-                </svg>
-                <span class="vs-spark vs-spark-1"></span>
-                <span class="vs-spark vs-spark-2"></span>
-                <span class="vs-spark vs-spark-3"></span>
-                <span class="vs-spark vs-spark-4"></span>
-              </div>
-
-              <div id="duel-vs-center-badge" class="duel-vs-center-badge mono" aria-live="assertive">VS</div>
-
-              <div class="duel-vs-sides">
-                <div id="duel-lobby-me" class="duel-vs-card is-me">
-                  <div id="duel-vs-me-emote" class="duel-vs-emote-bubble hidden" aria-live="polite"></div>
-                  <div id="duel-vs-me-avatar" class="duel-vs-avatar"></div>
-                  <span id="duel-lobby-me-name" class="duel-vs-name mono">TOI</span>
-                  <span id="duel-vs-me-rank" class="duel-vs-rank mono">ARGENT · 1000</span>
-                  <span id="duel-vs-me-streak" class="duel-vs-streak mono hidden"></span>
-                  <span id="duel-lobby-me-ready" class="duel-ready-pill mono">EN ATTENTE</span>
-                </div>
-
-                <div id="duel-lobby-opp" class="duel-vs-card is-opp">
-                  <div id="duel-vs-opp-emote" class="duel-vs-emote-bubble hidden" aria-live="polite"></div>
-                  <div id="duel-vs-opp-avatar" class="duel-vs-avatar"></div>
-                  <span id="duel-lobby-opp-name" class="duel-vs-name mono">EN ATTENTE…</span>
-                  <span id="duel-vs-opp-rank" class="duel-vs-rank mono">---</span>
-                  <span id="duel-vs-opp-streak" class="duel-vs-streak mono hidden"></span>
-                  <span id="duel-lobby-opp-ready" class="duel-ready-pill mono">---</span>
-                </div>
-              </div>
-
-              <div id="duel-vs-canvas-host" class="duel-vs-canvas-host" aria-hidden="true"></div>
-              <div id="duel-vs-opp-holo-q" class="duel-vs-opp-holo-q mono" aria-hidden="true">?</div>
-
-              <div id="duel-vs-emote-bar" class="duel-vs-emote-bar" aria-label="Émotes rapides">
-                <span id="duel-vs-emote-label" class="duel-vs-emote-label mono">ÉMOTES RAPIDES</span>
-                <div id="duel-vs-emote-grid" class="duel-vs-emote-grid"></div>
-                <span id="duel-vs-emote-count" class="duel-vs-emote-count mono hidden">4/4</span>
-              </div>
-            </div>
-
-            <div id="duel-room-vs" class="duel-room-vs mono hidden">TOI vs EN ATTENTE…</div>
-            <span id="duel-room-status" class="duel-room-status mono">En attente d'un adversaire dans le lobby…</span>
-
-            <div class="duel-vs-footer-actions">
-              <button id="btn-duel-start" class="primary-btn tutorial-cta hidden" type="button">JE SUIS PRÊT ✓</button>
-              <button id="btn-duel-play-bot" class="duel-vs-bot-btn mono hidden" type="button">LANCER VS BOT</button>
-              <button id="btn-duel-leave" class="ghost-btn duel-leave-btn" type="button">Quitter la salle</button>
             </div>
           </div>
+
+          <footer class="versus-bottom">
+            <div id="duel-rivalry" class="versus-rivalry hidden">
+              <span id="duel-rivalry-label" class="versus-rivalry-label"></span>
+              <div class="versus-rivalry-line">
+                <strong id="duel-rivalry-me" class="versus-rivalry-count is-me">0</strong>
+                <span id="duel-rivalry-last" class="versus-rivalry-last" aria-hidden="true"></span>
+                <strong id="duel-rivalry-opp" class="versus-rivalry-count is-opp">0</strong>
+              </div>
+            </div>
+            <div id="duel-vs-emote-bar" class="versus-emotes">
+              <div id="duel-vs-emote-grid" class="versus-emote-grid"></div>
+            </div>
+            <span id="duel-room-status" class="versus-status" aria-live="polite"></span>
+            <button id="btn-duel-start" class="primary-btn versus-cta hidden" type="button">JE SUIS PRÊT</button>
+            <button id="btn-duel-play-bot" class="ghost-btn versus-cta hidden" type="button">JOUER CONTRE UN FANTÔME</button>
+            <button id="btn-duel-leave-link" class="ghost-btn versus-cta hidden" type="button">Il n’est pas là ? Laisse-lui un défi</button>
+            <button id="btn-duel-new-opponent" class="ghost-btn versus-cta hidden" type="button">NOUVEL ADVERSAIRE</button>
+          </footer>
         </div>
       </div>
 
       <div id="duel-result-modal" class="victory-overlay hidden" role="dialog" aria-modal="true" aria-label="Résultat Ranked">
         <div class="victory-card duel-result-card">
-          <span id="duel-result-kicker" class="tactical-kicker mono">RANKED BO5</span>
+          <span id="duel-result-kicker" class="tactical-kicker mono">RANKED</span>
           <h2 id="duel-result-title" class="victory-title">MANCHE GAGNÉE !</h2>
           <p id="duel-result-sub" class="victory-sub mono">14.20s · Adversaire : 3 restants</p>
-          <span id="duel-result-score" class="duel-result-score mono">SÉRIE BO5 : 1 - 0</span>
+          <span id="duel-result-score" class="duel-result-score mono">1 - 0</span>
+          <span id="duel-result-wait" class="duel-result-wait mono" aria-live="polite"></span>
           <button id="btn-duel-rematch" class="primary-btn victory-cta" type="button">MANCHE SUIVANTE →</button>
           <button id="btn-duel-exit" class="ghost-btn victory-replay" type="button">Quitter le Ranked</button>
         </div>
       </div>
 
-      <div id="showcase-modal" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Hall of Fame Cublyno">
+      <div id="showcase-modal" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Vitrine">
         <div class="arcade-shield tactical-panel showcase-panel">
           <div class="tactical-header">
             <div class="tactical-header-left">
-              <span id="showcase-modal-kicker" class="tactical-kicker mono">CUBLYNO // VITRINE COLLECTION</span>
-              <span id="showcase-modal-title" class="tactical-title">HALL OF FAME</span>
+              <span id="showcase-modal-title" class="tactical-title">VITRINE</span>
             </div>
             <button id="btn-showcase-close" class="tactical-close-btn" type="button" aria-label="Fermer">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
@@ -962,7 +1125,6 @@
           <div id="showcase-tabs" class="showcase-tabs" role="tablist">
             <button class="showcase-tab-btn mono is-active" type="button" data-showcase-tab="cubes" aria-selected="true">CUBES</button>
             <button class="showcase-tab-btn mono" type="button" data-showcase-tab="frames" aria-selected="false">CADRES</button>
-            <button class="showcase-tab-btn mono" type="button" data-showcase-tab="fx" aria-selected="false">EFFETS</button>
           </div>
 
           <div id="showcase-panel-cubes" class="showcase-panel-body">
@@ -991,10 +1153,15 @@
               <div id="showcase-skin-progress" class="showcase-progress hidden">
                 <div id="showcase-skin-progress-fill" class="showcase-progress-fill"></div>
               </div>
-              <button id="btn-showcase-equip" class="primary-btn tutorial-cta mono" type="button">ÉQUIPER</button>
+              <div class="showcase-actions">
+                <button id="btn-showcase-try" class="showcase-try hidden" type="button">ESSAYER</button>
+                <button id="btn-showcase-equip" class="primary-btn tutorial-cta mono" type="button">ÉQUIPER</button>
+              </div>
+              <span id="showcase-shop-note" class="showcase-shop-note" role="status"></span>
             </div>
 
             <div id="showcase-skin-strip" class="showcase-skin-strip"></div>
+            <button id="btn-showcase-restore" class="showcase-restore hidden" type="button">Restaurer mes achats</button>
           </div>
 
           <div id="showcase-panel-frames" class="showcase-panel-body hidden">
@@ -1004,21 +1171,13 @@
             </div>
             <div id="showcase-frame-grid" class="showcase-frame-grid"></div>
           </div>
-
-          <div id="showcase-panel-fx" class="showcase-panel-body hidden">
-            <div class="showcase-fx-coming">
-              <span class="showcase-fx-badge mono">PROCHAINEMENT</span>
-              <p id="showcase-fx-note" class="showcase-fx-note">Traînées néon, explosions de noyau et auras Ranked arrivent prochainement.</p>
-            </div>
           </div>
         </div>
-      </div>
 
       <div id="shop-modal" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Pack Fondateur Cublyno">
         <div class="arcade-shield tactical-panel shop-panel">
           <div class="tactical-header">
             <div class="tactical-header-left">
-              <span class="tactical-kicker mono">CUBLYNO // STORE</span>
               <span id="shop-modal-title" class="tactical-title">PACK FONDATEUR</span>
             </div>
             <button id="btn-shop-close" class="tactical-close-btn" type="button" aria-label="Fermer">
@@ -1051,11 +1210,19 @@
         </div>
       </div>
 
+      <div id="month-recap" class="month-recap hidden" role="dialog" aria-modal="true" aria-labelledby="month-title">
+        <button id="btn-month-close" class="tactical-close-btn" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12" /></svg></button>
+        <strong id="month-title" class="month-title"></strong>
+        <span id="month-sub" class="month-sub"></span>
+        <div id="month-body" class="month-body"></div>
+        <div class="month-actions"><button id="btn-month-share" class="primary-btn" type="button"></button><button id="btn-month-turn" class="ghost-btn" type="button"></button></div>
+      </div>
+
       <div id="credits-modal" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Crédits Cublyno">
         <div class="arcade-shield tactical-panel shop-panel">
           <div class="tactical-header">
             <div class="tactical-header-left">
-              <span class="tactical-kicker mono">CUBLYNO // V1.0</span>
+              <span id="credits-version" class="tactical-kicker mono">CUBLYNO</span>
               <span id="credits-modal-title" class="tactical-title">CRÉDITS</span>
             </div>
             <button id="btn-credits-close" class="tactical-close-btn" type="button" aria-label="Fermer">
@@ -1076,6 +1243,7 @@
               <button id="btn-open-feedback" class="shop-cta-btn mono" type="button">NOTER CUBLYNO &amp; DONNER UN AVIS</button>
               <a id="link-privacy" class="tactical-link-btn mono" href="./privacy.html" target="_blank" rel="noopener">POLITIQUE DE CONFIDENTIALITÉ</a>
               <a id="link-support" class="tactical-link-btn mono" href="./support.html" target="_blank" rel="noopener">SUPPORT &amp; CONTACT</a>
+              <a id="link-sound-licences" class="tactical-link-btn mono" href="./licences-sons.txt" target="_blank" rel="noopener">LICENCES DES SONS</a>
             </div>
           </div>
         </div>
@@ -1085,7 +1253,6 @@
         <div class="arcade-shield tactical-panel profile-panel">
           <div class="tactical-header">
             <div class="tactical-header-left">
-              <span class="tactical-kicker mono">CUBLYNO // STATS</span>
               <span id="profile-modal-title" class="tactical-title">PROFIL</span>
             </div>
             <button id="btn-profile-close" class="tactical-close-btn" type="button" aria-label="Fermer">
@@ -1180,10 +1347,12 @@
                   <span id="profile-crowns-sub" class="profile-stat-sub mono">0 chronos</span>
                 </div>
                 <div class="profile-stat-box profile-stat-box-wide">
-                  <span id="profile-stat-survival-kicker" class="profile-stat-kicker mono">MODE SURVIE · COMBO RUSH</span>
+                  <span id="profile-stat-survival-kicker" class="profile-stat-kicker mono">SURVIE</span>
                   <span id="profile-survival-val" class="profile-stat-val mono">0 PLAQUES</span>
                   <span id="profile-survival-sub" class="profile-stat-sub mono">MEILLEURE VAGUE · 0</span>
                 </div>
+                <div id="profile-speed" class="profile-stat-box profile-stat-box-wide profile-speed hidden"></div>
+                <div id="profile-families" class="profile-stat-box profile-stat-box-wide profile-families hidden"></div>
               </div>
 
               <div id="profile-sync-card" class="profile-sync-card">
@@ -1286,7 +1455,7 @@
 
           <div id="inspect-actions" class="inspect-actions hidden">
             <button id="btn-inspect-friend" class="inspect-action-btn is-secondary mono" type="button">+ AJOUTER EN AMI</button>
-            <button id="btn-inspect-challenge" class="inspect-action-btn is-primary mono" type="button">DÉFIER EN BO5</button>
+            <button id="btn-inspect-challenge" class="inspect-action-btn is-primary mono" type="button">DÉFIER</button>
           </div>
 
           <div class="inspect-stats-grid mono">
@@ -1317,14 +1486,37 @@
             <span class="inspect-times-hint">Touche un niveau pour le battre</span>
           </div>
           <div id="inspect-times-list" class="inspect-times-list"></div>
+
+          <div id="inspect-report" class="inspect-report hidden">
+            <p id="inspect-report-note" class="inspect-report-note hidden" role="status"></p>
+            <button id="btn-inspect-report" class="inspect-report-open" type="button">Signaler ou masquer ce joueur</button>
+            <div id="inspect-report-choices" class="inspect-report-choices hidden">
+              <button type="button" data-report="photo">Signaler sa photo</button>
+              <button type="button" data-report="name">Signaler son pseudo</button>
+              <button type="button" data-report="link">Signaler son lien</button>
+              <button type="button" data-report="hide">Juste le masquer</button>
+            </div>
+          </div>
         </aside>
+      </div>
+
+      <div id="rules-modal" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+        <div class="victory-card">
+          <h2 id="rules-title" class="victory-title">Tous les joueurs le verront</h2>
+          <ul class="rules-list">
+            <li>Rien d’insultant, de haineux, de sexuel ou de violent.</li>
+            <li>Pas la photo ni le nom de quelqu’un d’autre.</li>
+            <li>Sinon, c’est retiré, et ton profil peut être bloqué.</li>
+          </ul>
+          <button id="btn-rules-yes" class="primary-btn victory-cta" type="button">J’ACCEPTE</button>
+          <button id="btn-rules-no" class="ghost-btn victory-replay" type="button">Plus tard</button>
+        </div>
       </div>
 
       <div id="feedback-modal" class="drawer-backdrop arcade-backdrop hidden" role="dialog" aria-modal="true" aria-label="Noter Cublyno">
         <div class="arcade-shield tactical-panel feedback-panel">
           <div class="tactical-header">
             <div class="tactical-header-left">
-              <span class="tactical-kicker mono">CUBLYNO // TON AVIS</span>
               <span class="tactical-title">NOTER LE JEU</span>
             </div>
             <button id="btn-feedback-close" class="tactical-close-btn" type="button" aria-label="Fermer">
@@ -1337,7 +1529,7 @@
 
           <div id="feedback-form-view" class="feedback-body">
             <p class="feedback-lead">
-              Merci de jouer à <strong>Cublyno</strong> ! Je développe le jeu en indépendant — ta note et tes idées m'aident énormément à l'améliorer.
+              Merci de jouer ! Je fais Cublyno tout seul : ta note et tes idées m’aident à l’améliorer.
             </p>
             <div id="feedback-stars" class="feedback-stars" role="radiogroup" aria-label="Note sur 5 étoiles">
               <button class="feedback-star-btn" type="button" data-rating="1" aria-label="1 étoile">
@@ -1381,7 +1573,7 @@
             </div>
             <h3 class="feedback-thanks-title">MERCI INFINIMENT !</h3>
             <p class="feedback-thanks-sub">
-              Ton retour a bien été envoyé au créateur de Cublyno. Grâce à toi, le jeu progresse chaque semaine !
+              Ton avis est bien arrivé. Merci, il compte pour la suite du jeu.
             </p>
             <button id="btn-feedback-done" class="primary-btn feedback-submit-btn mono" type="button">
               RETOUR AU JEU
@@ -1390,6 +1582,6 @@
         </div>
       </div>
     </div>
-
+
   </body>
 </html>

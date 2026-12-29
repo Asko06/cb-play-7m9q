@@ -1,52 +1,165 @@
 <!DOCTYPE html>
-<html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cublyno — Politique de confidentialité</title>
-    <style>
-      body {
-        margin: 0;
-        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-        background: #0b0d13;
-        color: #eef2f8;
-        line-height: 1.6;
-        padding: 32px 20px;
-      }
-      main {
-        max-width: 720px;
-        margin: 0 auto;
-        background: #141722;
-        border: 1px solid rgba(41, 227, 255, 0.28);
-        padding: 28px;
-      }
-      h1 { margin-top: 0; letter-spacing: 0.08em; color: #29e3ff; }
-      h2 { color: #ffffff; margin-top: 24px; font-size: 18px; }
-      p, li { color: #cbd5e8; font-size: 15px; }
-      a { color: #29e3ff; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>CUBLYNO — POLITIQUE DE CONFIDENTIALITÉ</h1>
-      <p>Dernière mise à jour : Décembre 2026</p>
-
-      <h2>1. Données collectées</h2>
-      <p>Cublyno collecte uniquement le strict minimum nécessaire au fonctionnement du classement mondial et du mode Duel :</p>
-      <ul>
-        <li>Un pseudo choisi librement par le joueur (non lié à votre identité réelle).</li>
-        <li>Un identifiant technique anonyme généré localement sur votre appareil.</li>
-        <li>Vos meilleurs temps de résolution et votre progression dans les niveaux.</li>
-      </ul>
-
-      <h2>2. Stockage & Sécurité</h2>
-      <p>Les préférences locales (thème, son, musique, progression) sont stockées sur votre appareil. Les scores du classement mondial sont hébergés de manière sécurisée via Supabase (chiffrement HTTPS/TLS).</p>
-
-      <h2>3. Partage avec des tiers</h2>
-      <p>Cublyno ne vend aucune donnée personnelle. Seul votre pseudo et vos temps de jeu apparaissent dans le classement public du jeu.</p>
-
-      <h2>4. Suppression des données</h2>
-      <p>Vous pouvez demander la suppression complète de votre pseudo et de vos scores à tout moment via notre page <a href="./support.html">Support</a>.</p>
-    </main>
-  </body>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Cublyno</title>
+<link rel="icon" href="./icons/icon-192.png">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px 56px;background:#0b0e18;color:#dbe4f4;font:17px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+main{max-width:680px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:28px;font-size:15px}
+nav a{padding:6px 0}
+a{color:#5fd8f5}
+a[aria-current]{color:#fff;font-weight:700;text-decoration:none}
+h1{margin:0 0 6px;color:#fff;font-size:30px;line-height:1.15}
+h2{margin:34px 0 8px;color:#fff;font-size:21px;line-height:1.25}
+p{margin:0 0 12px}
+.date{color:#93a2bd;font-size:15px}
+ul{margin:0 0 12px;padding-left:22px}
+li{margin:0 0 8px}
+section[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Languages"><a href="?lang=fr" hreflang="fr" lang="fr">Français</a><a href="?lang=en" hreflang="en" lang="en">English</a><a href="?lang=es" hreflang="es" lang="es">Español</a><a href="?lang=pt" hreflang="pt" lang="pt">Português</a><a href="?lang=de" hreflang="de" lang="de">Deutsch</a></nav>
+<section lang="fr" data-title="Confidentialité · Cublyno">
+<h1>Confidentialité</h1>
+<p class="date">Mise à jour le 25 décembre 2026</p>
+<p>Cublyno est fait par Dorian, développeur indépendant en France. Il n’y a aucun pisteur publicitaire dans le jeu, et aucune donnée n’est vendue.</p>
+<h2>Ce qui reste sur ton téléphone</h2>
+<p>Tes réglages, tes meilleures parties pour le fantôme de campagne, et le rappel du soir si tu l’acceptes. Le téléphone le programme lui-même : rien n’est envoyé.</p>
+<h2>Ce que les autres joueurs voient</h2>
+<ul><li>Ton pseudo, ton avatar, ton cadre, ton prestige et ta série de jours.</li><li>Tes meilleurs temps, tes points de Ranked et ton record de Survie.</li><li>Tes manches de Ranked, rejouées comme un fantôme à ton nom.</li><li>Ta photo et ton nom Instagram ou TikTok, seulement si tu les ajoutes.</li></ul>
+<p>Choisis un pseudo qui ne dit pas ton vrai nom. Un pseudo, une photo ou un lien choquants sont retirés. Pour en signaler un, ouvre le profil du joueur, puis touche <strong>Signaler ou masquer ce joueur</strong>.</p>
+<h2>Ce qui est gardé en plus</h2>
+<ul><li>Un identifiant tiré au hasard par ton téléphone, et l’empreinte d’un code secret qui prouve que ce profil est le tien.</li><li>Tes demandes d’amis dans le jeu, et tes signalements si tu en fais.</li><li>Ton avis, si tu en laisses un : les étoiles, le texte, le type de téléphone et le niveau atteint.</li><li>Ton adresse e-mail et une copie de ta progression, seulement si tu te connectes par e-mail, Apple ou Google. Apple peut cacher ta vraie adresse.</li><li>Une copie de ta progression pendant 15 minutes, quand tu demandes un code de transfert.</li><li>Des compteurs qui ne disent jamais qui joue : combien de joueurs commencent et réussissent chaque cube, et les pannes du jeu (la version, iPhone, Android ou navigateur, et l’endroit du code).</li></ul>
+<p>Le jeu ne demande jamais ta position, tes contacts ni ton micro. Il n’utilise une photo que si tu la choisis ou la prends pour ton profil.</p>
+<h2>Où vont ces données</h2>
+<p>La base de données est chez Supabase, en Irlande. Le site est servi par Cloudflare. Comme tout site, ils voient passer ton adresse internet pour te répondre. Apple et Google interviennent si tu te connectes avec eux. Si tu achètes un cube, Apple ou Google s’occupe du paiement : le jeu sait seulement quels cubes sont à toi, jamais ta carte ni ton nom. Quand tu envoies un défi à distance, ton pseudo et ta partie sont dans le lien lui-même : ceux qui l’ont peuvent la jouer.</p>
+<h2>Les achats</h2>
+<p>Un cube rare se paie à Apple ou à Google. Cublyno ne voit ni ta carte, ni ton nom, ni ton adresse : le jeu demande seulement au store quels cubes sont à toi, et garde cette liste sur ton téléphone.</p>
+<h2 data-anchor="delete">Tout effacer</h2>
+<p>Dans le jeu : <strong>PARAMÈTRES</strong>, puis <strong>SUPPRIMER MON COMPTE</strong>. Ton profil, tes temps, tes fantômes, tes amis et ta sauvegarde partent tout de suite. Si le jeu ne peut pas vérifier que le profil est à toi, comme sur une ancienne version, tout part au bout de 30 jours sans jouer.</p>
+<p>Tu peux aussi écrire à <a href="mailto:support@cublyno.com">support@cublyno.com</a>.</p>
+<h2>Enfants</h2>
+<p>Le jeu n’a pas de messagerie, seulement des émoticônes. Si tu as moins de 15 ans, demande à un parent avant d’ajouter une photo, un compte ou une adresse e-mail.</p>
+<h2>Tes droits</h2>
+<p>Tu peux demander à voir tes données, à les corriger ou à les effacer, à l’adresse ci-dessus. Si la réponse ne te convient pas, tu peux saisir la <a href="https://www.cnil.fr">CNIL</a>.</p>
+</section>
+<section lang="en" data-title="Privacy · Cublyno">
+<h1>Privacy</h1>
+<p class="date">Updated on 25 December 2026</p>
+<p>Cublyno is made by Dorian, an independent developer in France. The game has no advertising tracker, and no data is ever sold.</p>
+<h2>What stays on your phone</h2>
+<p>Your settings, your best runs for the campaign ghost, and the evening reminder if you accept it. The phone schedules it by itself: nothing is sent.</p>
+<h2>What other players see</h2>
+<ul><li>Your name, avatar, frame, prestige and daily streak.</li><li>Your best times, your Ranked points and your Survival record.</li><li>Your Ranked rounds, replayed as a ghost under your name.</li><li>Your picture and your Instagram or TikTok name, only if you add them.</li></ul>
+<p>Pick a name that does not give away your real one. Offensive names, pictures and links are removed. To report one, open the player’s profile, then tap <strong>Report or hide this player</strong>.</p>
+<h2>What is kept besides that</h2>
+<ul><li>A random identifier made by your phone, and the fingerprint of a secret code that proves this profile is yours.</li><li>Your friend requests in the game, and your reports if you make any.</li><li>Your review, if you leave one: the stars, the text, the kind of phone and the level you reached.</li><li>Your e-mail address and a copy of your progress, only if you sign in with e-mail, Apple or Google. Apple can hide your real address.</li><li>A copy of your progress for 15 minutes, when you ask for a transfer code.</li><li>Counters that never say who is playing: how many players start and finish each cube, and the crashes of the game (the version, iPhone, Android or browser, and the place in the code).</li></ul>
+<p>The game never asks for your location, your contacts or your microphone. It only uses a picture if you choose or take one for your profile.</p>
+<h2>Where this data goes</h2>
+<p>The database is hosted by Supabase, in Ireland. The website is served by Cloudflare. Like any website, they see your internet address in order to answer you. Apple and Google take part if you sign in with them. If you buy a cube, Apple or Google handles the payment: the game only knows which cubes are yours, never your card or your name. When you send a challenge by link, your name and your run are inside the link itself: anyone who has it can play it.</p>
+<h2>Purchases</h2>
+<p>A rare cube is paid to Apple or Google. Cublyno never sees your card, your name or your address: the game only asks the store which cubes are yours, and keeps that list on your phone.</p>
+<h2 data-anchor="delete">Deleting everything</h2>
+<p>In the game: <strong>SETTINGS</strong>, then <strong>DELETE MY ACCOUNT</strong>. Your profile, times, ghosts, friends and cloud save go at once. If the game cannot check that the profile is yours, as with an old version, everything goes after 30 days without playing.</p>
+<p>You can also write to <a href="mailto:support@cublyno.com">support@cublyno.com</a>.</p>
+<h2>Children</h2>
+<p>The game has no messaging, only emotes. If you are under 15, ask a parent before adding a picture, an account or an e-mail address.</p>
+<h2>Your rights</h2>
+<p>You can ask to see, correct or erase your data, at the address above. If the answer does not suit you, you can contact your data protection authority: in France, the <a href="https://www.cnil.fr">CNIL</a>.</p>
+</section>
+<section lang="es" data-title="Privacidad · Cublyno">
+<h1>Privacidad</h1>
+<p class="date">Actualizado el 25 de diciembre de 2026</p>
+<p>Cublyno está hecho por Dorian, desarrollador independiente en Francia. El juego no tiene rastreadores publicitarios y no se vende ningún dato.</p>
+<h2>Lo que se queda en tu teléfono</h2>
+<p>Tus ajustes, tus mejores partidas para el fantasma de la campaña y el aviso de la tarde si lo aceptas. El teléfono lo programa solo: no se envía nada.</p>
+<h2>Lo que ven los demás jugadores</h2>
+<ul><li>Tu nombre, tu avatar, tu marco, tu prestigio y tu racha de días.</li><li>Tus mejores tiempos, tus puntos de Ranked y tu récord de Supervivencia.</li><li>Tus rondas de Ranked, repetidas como un fantasma con tu nombre.</li><li>Tu foto y tu nombre de Instagram o TikTok, solo si los añades.</li></ul>
+<p>Elige un nombre que no revele el tuyo de verdad. Los nombres, fotos y enlaces ofensivos se retiran. Para denunciar uno, abre el perfil del jugador y toca <strong>Denunciar u ocultar a este jugador</strong>.</p>
+<h2>Lo que se guarda además</h2>
+<ul><li>Un identificador al azar creado por tu teléfono, y la huella de un código secreto que demuestra que este perfil es tuyo.</li><li>Tus solicitudes de amistad en el juego, y tus denuncias si haces alguna.</li><li>Tu opinión, si dejas una: las estrellas, el texto, el tipo de teléfono y el nivel alcanzado.</li><li>Tu correo electrónico y una copia de tu progreso, solo si entras con correo, Apple o Google. Apple puede ocultar tu dirección real.</li><li>Una copia de tu progreso durante 15 minutos, cuando pides un código de transferencia.</li><li>Contadores que nunca dicen quién juega: cuántos jugadores empiezan y superan cada cubo, y los fallos del juego (la versión, iPhone, Android o navegador, y el lugar del código).</li></ul>
+<p>El juego nunca pide tu ubicación, tus contactos ni tu micrófono. Solo usa una foto si la eliges o la haces para tu perfil.</p>
+<h2>Adónde van estos datos</h2>
+<p>La base de datos está en Supabase, en Irlanda. La web la sirve Cloudflare. Como en cualquier web, ven tu dirección de internet para poder responderte. Apple y Google intervienen si entras con ellos. Si compras un cubo, Apple o Google se encarga del pago: el juego solo sabe qué cubos son tuyos, nunca tu tarjeta ni tu nombre. Cuando envías un reto a distancia, tu nombre y tu partida van dentro del enlace: quien lo tenga puede jugarla.</p>
+<h2>Las compras</h2>
+<p>Un cubo raro se paga a Apple o a Google. Cublyno no ve tu tarjeta, ni tu nombre, ni tu dirección: el juego solo pregunta a la tienda qué cubos son tuyos y guarda esa lista en tu teléfono.</p>
+<h2 data-anchor="delete">Borrarlo todo</h2>
+<p>En el juego: <strong>AJUSTES</strong> y luego <strong>ELIMINAR MI CUENTA</strong>. Tu perfil, tiempos, fantasmas, amigos y copia en la nube se van al instante. Si el juego no puede comprobar que el perfil es tuyo, como en una versión antigua, todo se borra tras 30 días sin jugar.</p>
+<p>También puedes escribir a <a href="mailto:support@cublyno.com">support@cublyno.com</a>.</p>
+<h2>Menores</h2>
+<p>El juego no tiene mensajería, solo emoticonos. Si tienes menos de 15 años, pregunta a tu padre o a tu madre antes de añadir una foto, una cuenta o un correo.</p>
+<h2>Tus derechos</h2>
+<p>Puedes pedir ver, corregir o borrar tus datos en la dirección de arriba. Si la respuesta no te convence, puedes acudir a tu autoridad de protección de datos: en Francia, la <a href="https://www.cnil.fr">CNIL</a>.</p>
+</section>
+<section lang="pt" data-title="Privacidade · Cublyno">
+<h1>Privacidade</h1>
+<p class="date">Atualizado em 25 de dezembro de 2026</p>
+<p>O Cublyno é feito por Dorian, desenvolvedor independente na França. O jogo não tem rastreador de publicidade, e nenhum dado é vendido.</p>
+<h2>O que fica no seu telefone</h2>
+<p>Suas opções, suas melhores partidas para o fantasma da campanha e o lembrete da noite, se você aceitar. O próprio telefone programa o aviso: nada é enviado.</p>
+<h2>O que os outros jogadores veem</h2>
+<ul><li>Seu nome, avatar, moldura, prestígio e sequência de dias.</li><li>Seus melhores tempos, seus pontos de Ranked e seu recorde de Sobrevivência.</li><li>Suas rodadas de Ranked, repetidas como um fantasma com o seu nome.</li><li>Sua foto e seu nome do Instagram ou TikTok, só se você os adicionar.</li></ul>
+<p>Escolha um nome que não revele o seu nome verdadeiro. Nomes, fotos e links ofensivos são removidos. Para denunciar um, abra o perfil do jogador e toque em <strong>Denunciar ou ocultar este jogador</strong>.</p>
+<h2>O que mais é guardado</h2>
+<ul><li>Um identificador aleatório criado pelo seu telefone, e a impressão de um código secreto que prova que este perfil é seu.</li><li>Seus pedidos de amizade no jogo, e suas denúncias, se fizer alguma.</li><li>Sua opinião, se você deixar uma: as estrelas, o texto, o tipo de telefone e o nível alcançado.</li><li>Seu e-mail e uma cópia do seu progresso, só se você entrar com e-mail, Apple ou Google. A Apple pode esconder seu endereço verdadeiro.</li><li>Uma cópia do seu progresso por 15 minutos, quando você pede um código de transferência.</li><li>Contadores que nunca dizem quem joga: quantos jogadores começam e vencem cada cubo, e as falhas do jogo (a versão, iPhone, Android ou navegador, e o ponto do código).</li></ul>
+<p>O jogo nunca pede sua localização, seus contatos ou seu microfone. Só usa uma foto se você a escolher ou tirar para o seu perfil.</p>
+<h2>Para onde vão esses dados</h2>
+<p>O banco de dados fica na Supabase, na Irlanda. O site é servido pela Cloudflare. Como em qualquer site, eles veem seu endereço de internet para poder responder. Apple e Google participam se você entrar com eles. Se você comprar um cubo, a Apple ou o Google cuida do pagamento: o jogo só sabe quais cubos são seus, nunca seu cartão nem seu nome. Quando você envia um desafio à distância, seu nome e sua partida vão dentro do próprio link: quem tiver o link pode jogá-la.</p>
+<h2>As compras</h2>
+<p>Um cubo raro é pago à Apple ou ao Google. O Cublyno não vê seu cartão, seu nome nem seu endereço: o jogo só pergunta à loja quais cubos são seus e guarda essa lista no seu telefone.</p>
+<h2 data-anchor="delete">Apagar tudo</h2>
+<p>No jogo: <strong>OPÇÕES</strong> e depois <strong>EXCLUIR MINHA CONTA</strong>. Seu perfil, tempos, fantasmas, amigos e progresso na nuvem somem na hora. Se o jogo não puder confirmar que o perfil é seu, como em uma versão antiga, tudo é apagado após 30 dias sem jogar.</p>
+<p>Você também pode escrever para <a href="mailto:support@cublyno.com">support@cublyno.com</a>.</p>
+<h2>Crianças</h2>
+<p>O jogo não tem mensagens, só emotes. Se você tem menos de 15 anos, fale com seu pai ou sua mãe antes de adicionar uma foto, uma conta ou um e-mail.</p>
+<h2>Seus direitos</h2>
+<p>Você pode pedir para ver, corrigir ou apagar seus dados no endereço acima. Se a resposta não for satisfatória, pode procurar a autoridade de proteção de dados do seu país: na França, a <a href="https://www.cnil.fr">CNIL</a>.</p>
+</section>
+<section lang="de" data-title="Datenschutz · Cublyno">
+<h1>Datenschutz</h1>
+<p class="date">Stand: 25. Dezember 2026</p>
+<p>Cublyno wird von Dorian gemacht, einem unabhängigen Entwickler in Frankreich. Das Spiel hat keine Werbe-Tracker, und es werden keine Daten verkauft.</p>
+<h2>Was auf deinem Handy bleibt</h2>
+<p>Deine Einstellungen, deine besten Läufe für den Kampagnen-Geist und die Erinnerung am Abend, wenn du sie erlaubst. Das Handy plant sie selbst: Es wird nichts gesendet.</p>
+<h2>Was andere Spieler sehen</h2>
+<ul><li>Deinen Namen, Avatar, Rahmen, dein Prestige und deine Tagesserie.</li><li>Deine besten Zeiten, deine Ranked-Punkte und deinen Überleben-Rekord.</li><li>Deine Ranked-Runden, die als Geist unter deinem Namen laufen.</li><li>Dein Foto und deinen Instagram- oder TikTok-Namen, nur wenn du sie hinzufügst.</li></ul>
+<p>Wähle einen Namen, der deinen echten nicht verrät. Anstößige Namen, Fotos und Links werden entfernt. Um etwas zu melden, öffne das Profil des Spielers und tippe auf <strong>Spieler melden oder ausblenden</strong>.</p>
+<h2>Was außerdem gespeichert wird</h2>
+<ul><li>Eine zufällige Kennung, die dein Handy erzeugt, und der Fingerabdruck eines geheimen Codes, der beweist, dass dieses Profil dir gehört.</li><li>Deine Freundschaftsanfragen im Spiel und deine Meldungen, falls du welche machst.</li><li>Dein Feedback, wenn du eins gibst: die Sterne, der Text, die Art des Handys und das erreichte Level.</li><li>Deine E-Mail-Adresse und eine Kopie deines Fortschritts, nur wenn du dich per E-Mail, Apple oder Google anmeldest. Apple kann deine echte Adresse verbergen.</li><li>Eine Kopie deines Fortschritts für 15 Minuten, wenn du einen Transfer-Code anforderst.</li><li>Zähler, die nie sagen, wer spielt: wie viele Spieler jeden Würfel beginnen und schaffen, und die Abstürze des Spiels (die Version, iPhone, Android oder Browser, und die Stelle im Code).</li></ul>
+<p>Das Spiel fragt nie nach deinem Standort, deinen Kontakten oder deinem Mikrofon. Es nutzt ein Foto nur, wenn du es für dein Profil auswählst oder aufnimmst.</p>
+<h2>Wohin die Daten gehen</h2>
+<p>Die Datenbank liegt bei Supabase in Irland. Die Website wird von Cloudflare ausgeliefert. Wie bei jeder Website sehen sie deine Internetadresse, um dir antworten zu können. Apple und Google sind beteiligt, wenn du dich mit ihnen anmeldest. Wenn du einen Würfel kaufst, übernimmt Apple oder Google die Zahlung: Das Spiel weiß nur, welche Würfel dir gehören, nie deine Karte oder deinen Namen. Wenn du ein Duell per Link verschickst, stecken dein Name und dein Lauf im Link selbst: Wer ihn hat, kann ihn spielen.</p>
+<h2>Käufe</h2>
+<p>Einen seltenen Würfel bezahlst du bei Apple oder Google. Cublyno sieht weder deine Karte noch deinen Namen oder deine Adresse: Das Spiel fragt den Store nur, welche Würfel dir gehören, und speichert diese Liste auf deinem Handy.</p>
+<h2 data-anchor="delete">Alles löschen</h2>
+<p>Im Spiel: <strong>EINSTELLUNGEN</strong>, dann <strong>MEIN KONTO LÖSCHEN</strong>. Profil, Zeiten, Geister, Freunde und Cloud-Spielstand verschwinden sofort. Kann das Spiel nicht prüfen, dass das Profil dir gehört, etwa bei einer alten Version, wird alles nach 30 Tagen ohne Spielen gelöscht.</p>
+<p>Du kannst auch an <a href="mailto:support@cublyno.com">support@cublyno.com</a> schreiben.</p>
+<h2>Kinder</h2>
+<p>Das Spiel hat keine Nachrichten, nur Emotes. Wenn du unter 15 bist, frag deine Eltern, bevor du ein Foto, ein Konto oder eine E-Mail-Adresse hinzufügst.</p>
+<h2>Deine Rechte</h2>
+<p>Unter der Adresse oben kannst du deine Daten einsehen, berichtigen oder löschen lassen. Bist du mit der Antwort nicht zufrieden, wende dich an deine Datenschutzbehörde: in Frankreich die <a href="https://www.cnil.fr">CNIL</a>.</p>
+</section>
+</main>
+<script>
+(function(){
+  var langs=['fr','en','es','pt','de'];
+  var asked=new URLSearchParams(location.search).get('lang')||'';
+  var own=(navigator.languages||[navigator.language||'']).map(function(l){return l.slice(0,2).toLowerCase()});
+  var lang=[asked].concat(own).filter(function(l){return langs.indexOf(l)>=0})[0]||'en';
+  document.documentElement.lang=lang;
+  document.querySelectorAll('section[lang]').forEach(function(s){s.hidden=s.lang!==lang;if(!s.hidden)document.title=s.dataset.title});
+  document.querySelectorAll('nav a[hreflang]').forEach(function(a){if(a.hreflang===lang)a.setAttribute('aria-current','page')});
+  document.querySelectorAll('a[data-keep]').forEach(function(a){a.href+='?lang='+lang});
+  var spot=location.hash.slice(1),head=/^\w+$/.test(spot)&&document.querySelector('section[lang="'+lang+'"] [data-anchor="'+spot+'"]');
+  if(head)head.scrollIntoView();
+})();
+</script>
+</body>
 </html>

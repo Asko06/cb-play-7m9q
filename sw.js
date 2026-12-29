@@ -1,12 +1,6 @@
-const CACHE_NAME = 'cublyno-v4';
-const STATIC_ASSETS = [
-  './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './sfx/plate-click.mp3',
-  './sfx/plate-whoosh.mp3',
-  './sfx/plate-blocked.mp3',
-];
+// Same number as package.json: a new version forgets the sounds and pictures of the last one.
+const CACHE_NAME = 'cublyno-1.3.0-5612a164';
+const STATIC_ASSETS = ['./manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
